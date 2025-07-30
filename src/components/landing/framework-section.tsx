@@ -52,26 +52,26 @@ export default function FrameworkSection() {
   return (
     <section className="py-24 sm:py-32 bg-background">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <div className="text-left mb-16 max-w-4xl">
           <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter">
             Our Integrated Framework
           </h2>
-          <p className="mt-4 max-w-2xl mx-auto text-muted-foreground text-lg">
+          <p className="mt-4 max-w-2xl text-lg text-balance">
             A disciplined framework designed to unlock value and mitigate risk at every stage of the investment lifecycle.
           </p>
         </div>
         
-        <Accordion type="single" collapsible className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <Accordion type="single" collapsible defaultValue="item-1" className="w-full max-w-5xl">
           {frameworkPillars.map((pillar) => (
-            <AccordionItem key={pillar.value} value={pillar.value} className="border-b-0">
-              <AccordionTrigger className="text-left hover:no-underline">
-                <div className="flex flex-col items-start space-y-4">
+            <AccordionItem key={pillar.value} value={pillar.value} className="border-border/20 transition-opacity duration-300 data-[state=closed]:opacity-50">
+              <AccordionTrigger>
+                <div className="flex items-center space-x-6 text-left">
                   <pillar.icon className="w-10 h-10 text-foreground" />
-                  <h3 className="text-2xl font-semibold tracking-tight">{pillar.title}</h3>
+                  <h3 className="text-2xl lg:text-3xl font-semibold tracking-tight text-foreground">{pillar.title}</h3>
                 </div>
               </AccordionTrigger>
-              <AccordionContent>
-                <ul className="space-y-2 text-muted-foreground list-disc pl-5 pt-2">
+              <AccordionContent className="pl-[76px]">
+                <ul className="space-y-2 list-disc pl-5 pt-2">
                   {pillar.content.map((item, index) => (
                     <li key={index}>{item}</li>
                   ))}

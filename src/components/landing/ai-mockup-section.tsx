@@ -17,6 +17,7 @@ export default function AiMockupSection() {
   const [mockup, setMockup] = useState<string | null>(null);
   const [description, setDescription] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
@@ -66,11 +67,11 @@ export default function AiMockupSection() {
   return (
     <section className="py-24 sm:py-32 bg-background">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <div className="text-left mb-16 max-w-4xl">
           <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter">
             Generative Vision
           </h2>
-          <p className="mt-4 max-w-2xl mx-auto text-muted-foreground text-lg">
+          <p className="mt-4 max-w-2xl text-lg text-balance">
             Use our AI to generate realistic architectural mockups from blueprints.
             Visually represent potential developments and explore design possibilities.
           </p>
@@ -78,47 +79,52 @@ export default function AiMockupSection() {
 
         <form onSubmit={handleSubmit} className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-            <Card className="bg-secondary/50 border-dashed border-2 h-full">
-              <CardContent className="p-6 h-full">
-                <Label
-                  htmlFor="blueprint-upload"
-                  className={cn(
-                    "flex flex-col items-center justify-center w-full h-full rounded-md cursor-pointer",
-                    !blueprint && "hover:bg-accent"
-                  )}
-                >
-                  {blueprint ? (
-                    <div className="relative w-full h-64 md:h-96">
-                      <Image
-                        src={blueprint}
-                        alt="Blueprint preview"
-                        layout="fill"
-                        objectFit="contain"
-                        className="rounded-md"
-                      />
-                    </div>
-                  ) : (
-                    <div className="text-center text-muted-foreground">
-                      <UploadCloud className="mx-auto h-12 w-12" />
-                      <p className="mt-4 font-semibold">Click to upload or drag and drop</p>
-                      <p className="text-sm">PNG, JPG, or GIF</p>
-                    </div>
-                  )}
-                  <Input
-                    id="blueprint-upload"
-                    type="file"
-                    className="sr-only"
-                    ref={fileInputRef}
-                    onChange={handleFileChange}
-                    accept="image/png, image/jpeg, image/gif"
-                  />
-                </Label>
-              </CardContent>
-            </Card>
-
+            
             <div className="space-y-6">
+              <Card 
+                className={cn("bg-transparent border-dashed border-2 transition-colors", isHovering && "border-primary")}
+                onMouseEnter={() => setIsHovering(true)}
+                onMouseLeave={() => setIsHovering(false)}
+              >
+                <CardContent className="p-2 h-full">
+                  <Label
+                    htmlFor="blueprint-upload"
+                    className={cn(
+                      "flex flex-col items-center justify-center w-full h-full rounded-md cursor-pointer",
+                      !blueprint && "hover:bg-accent"
+                    )}
+                  >
+                    {blueprint ? (
+                      <div className="relative w-full h-64 md:h-96">
+                        <Image
+                          src={blueprint}
+                          alt="Blueprint preview"
+                          layout="fill"
+                          objectFit="contain"
+                          className="rounded-md"
+                        />
+                      </div>
+                    ) : (
+                      <div className="text-center text-muted-foreground py-20">
+                        <UploadCloud className="mx-auto h-12 w-12" />
+                        <p className="mt-4 font-semibold text-foreground">Click to upload or drag and drop</p>
+                        <p className="text-sm">PNG, JPG, or GIF</p>
+                      </div>
+                    )}
+                    <Input
+                      id="blueprint-upload"
+                      type="file"
+                      className="sr-only"
+                      ref={fileInputRef}
+                      onChange={handleFileChange}
+                      accept="image/png, image/jpeg, image/gif"
+                    />
+                  </Label>
+                </CardContent>
+              </Card>
+
               <div>
-                <Label htmlFor="description" className="text-lg font-medium">
+                <Label htmlFor="description" className="text-lg font-medium text-foreground">
                   Architectural Style (Optional)
                 </Label>
                 <Textarea
@@ -126,10 +132,13 @@ export default function AiMockupSection() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="e.g., 'A minimalist design with brutalist influences, using concrete and glass...'"
-                  className="mt-2 min-h-[120px] text-base"
+                  className="mt-2 min-h-[120px] text-base bg-transparent"
                 />
               </div>
-              <Button type="submit" size="lg" className="w-full text-lg" disabled={isLoading || !blueprint}>
+            </div>
+
+            <div className="space-y-6">
+              <Button type="submit" size="lg" className="w-full text-lg h-14" disabled={isLoading || !blueprint}>
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-5 w-5 animate-spin" />
@@ -140,11 +149,11 @@ export default function AiMockupSection() {
                 )}
               </Button>
               <Card className={cn(
-                  "bg-secondary/50 transition-all duration-500", 
+                  "bg-transparent transition-all duration-500 border-2", 
                   mockup || isLoading ? 'opacity-100' : 'opacity-0'
                 )}>
-                <CardContent className="p-6">
-                  <div className="relative w-full h-64 md:h-96 bg-muted rounded-md flex items-center justify-center">
+                <CardContent className="p-2">
+                  <div className="relative w-full h-64 md:h-96 bg-black rounded-md flex items-center justify-center">
                     {isLoading && <Loader2 className="h-12 w-12 animate-spin text-muted-foreground" />}
                     {mockup && !isLoading && (
                       <Image
@@ -156,7 +165,7 @@ export default function AiMockupSection() {
                         data-ai-hint="architectural rendering"
                       />
                     )}
-                     {!isLoading && !mockup && <p className="text-muted-foreground">Mockup will appear here</p>}
+                     {!isLoading && !mockup && <p>Mockup will appear here</p>}
                   </div>
                 </CardContent>
               </Card>

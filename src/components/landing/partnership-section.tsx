@@ -30,20 +30,22 @@ export default function PartnershipSection() {
           className="opacity-10"
           data-ai-hint="architects meeting"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/50 to-background/80"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/80"></div>
       </div>
 
-      <div className="relative z-10 container mx-auto px-4 text-center">
-        <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-balance">
-          A Synergistic Opportunity
-        </h2>
-        <p className="mt-4 max-w-3xl mx-auto text-muted-foreground text-lg">
-          A partnership designed for synergistic growth, aligning the Qatar Investment Authority&apos;s global mandate with ESTATE Fund&apos;s regional expertise and strategic focus.
-        </p>
+      <div className="relative z-10 container mx-auto px-4 text-left">
+        <div className="max-w-4xl">
+            <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-balance">
+              A Synergistic Opportunity
+            </h2>
+            <p className="mt-4 max-w-3xl text-lg text-balance">
+              A partnership designed for synergistic growth, aligning the Qatar Investment Authority&apos;s global mandate with ESTATE Fund&apos;s regional expertise and strategic focus.
+            </p>
+        </div>
       </div>
 
       <div className="relative z-10 container mx-auto px-4 mt-16">
-        <div className="max-w-5xl mx-auto bg-background/30 backdrop-blur-md border border-border/10 rounded-lg overflow-hidden">
+        <div className="max-w-6xl bg-transparent backdrop-blur-md border border-border/10 rounded-lg overflow-hidden">
           <Table>
             <TableHeader>
               <TableRow className="hover:bg-transparent border-b border-border/10">
@@ -54,10 +56,10 @@ export default function PartnershipSection() {
             <TableBody>
               {partnershipData.qiaMandate.map((_, index) => (
                 <TableRow key={index} className="hover:bg-transparent border-b-0">
-                  <TableCell className="align-top text-base text-muted-foreground py-3">
+                  <TableCell className="align-top text-base py-3 text-foreground font-medium">
                     {partnershipData.qiaMandate[index]}
                   </TableCell>
-                  <TableCell className="align-top text-base text-muted-foreground py-3">
+                  <TableCell className="align-top text-base py-3">
                     {partnershipData.estateStrategy[index]}
                   </TableCell>
                 </TableRow>

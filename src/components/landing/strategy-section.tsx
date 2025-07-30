@@ -11,15 +11,15 @@ const data = [
   { name: 'Oman', value: 5, justification: 'Emerging value-play with diversification benefits.' },
 ];
 
-const COLORS = ['#111111', '#555555', '#888888', '#bbbbbb', '#eeeeee'];
+const COLORS = ['#FFFFFF', '#E0E0E0', '#BDBDBD', '#9E9E9E', '#757575'];
 
 const renderActiveShape = (props: any) => {
-  const { cx, cy, innerRadius, outerRadius, startAngle, endAngle, fill, payload } = props;
+  const { cx, cy, innerRadius, outerRadius, startAngle, endAngle, fill, payload, percent } = props;
 
   return (
     <g>
-      <text x={cx} y={cy - 10} dy={8} textAnchor="middle" fill="#111111" className="text-2xl font-bold">
-        {`${payload.name} ${payload.value}%`}
+      <text x={cx} y={cy - 10} dy={8} textAnchor="middle" fill="hsl(var(--foreground))" className="text-3xl font-bold">
+        {`${payload.name} ${(percent * 100).toFixed(0)}%`}
       </text>
       <foreignObject x={cx - 100} y={cy + 5} width={200} height={100}>
         <p xmlns="http://www.w3.org/1999/xhtml" className="text-center text-sm text-muted-foreground">
@@ -30,11 +30,11 @@ const renderActiveShape = (props: any) => {
         cx={cx}
         cy={cy}
         innerRadius={innerRadius}
-        outerRadius={outerRadius}
+        outerRadius={outerRadius + 8}
         startAngle={startAngle}
         endAngle={endAngle}
         fill={fill}
-        stroke="#ffffff"
+        stroke="hsl(var(--background))"
         strokeWidth={2}
       />
     </g>
@@ -56,11 +56,11 @@ export default function StrategySection() {
   return (
     <section className="py-24 sm:py-32 bg-background">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <div className="text-left mb-16 max-w-4xl">
           <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter">
             Strategic Allocation
           </h2>
-          <p className="mt-4 max-w-2xl mx-auto text-muted-foreground text-lg">
+          <p className="mt-4 max-w-2xl text-lg text-balance">
             Strategic allocation across key MENA markets to optimize for growth, stability, and long-term value creation.
           </p>
         </div>
@@ -76,11 +76,11 @@ export default function StrategySection() {
                 cy="50%"
                 innerRadius="70%"
                 outerRadius="90%"
-                fill="#8884d8"
+                fill="hsl(var(--primary))"
                 dataKey="value"
                 onMouseEnter={onPieEnter}
                 onMouseLeave={onPieLeave}
-                stroke="#ffffff"
+                stroke="hsl(var(--background))"
                 strokeWidth={4}
               >
                 {data.map((entry, index) => (
@@ -97,7 +97,7 @@ export default function StrategySection() {
           {activeIndex === null && (
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div className="text-center">
-                    <p className="text-muted-foreground text-lg">Hover over a segment</p>
+                    <p className="text-lg text-muted-foreground">Hover over a segment</p>
                 </div>
             </div>
           )}
