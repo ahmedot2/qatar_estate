@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Sector } from 'recharts';
 
 const data = [
-  { name: 'Egypt', value: 40, justification: 'High-appreciation play on economic recovery.' },
-  { name: 'UAE', value: 25, justification: 'Stable, high-yield commercial assets.' },
-  { name: 'KSA', value: 20, justification: 'Vision 2030-driven growth opportunities.' },
-  { name: 'Qatar', value: 10, justification: 'Strong, stable market with luxury demand.' },
-  { name: 'Oman', value: 5, justification: 'Emerging market with tourism potential.' },
+  { name: 'Egypt', value: 40, justification: 'High-octane recovery & inflation hedge.' },
+  { name: 'UAE', value: 25, justification: 'Resilient global hub with stable returns.' },
+  { name: 'Saudi Arabia', value: 20, justification: 'Transformative, policy-driven growth.' },
+  { name: 'Qatar', value: 10, justification: 'Stable foundation, future-proofed by LNG.' },
+  { name: 'Oman', value: 5, justification: 'Emerging value-play with diversification benefits.' },
 ];
 
 const COLORS = ['#FFFFFF', '#B0B0B0', '#888888', '#606060', '#404040'];
@@ -58,7 +58,7 @@ export default function StrategySection() {
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter">
-            A Balanced Portfolio
+            Strategic Allocation
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-muted-foreground text-lg">
             Strategic allocation across key MENA markets to optimize for growth, stability, and long-term value creation.

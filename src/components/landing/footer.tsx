@@ -3,14 +3,13 @@
 import { useState } from 'react';
 import { EstateLogo, TheArkLogo } from '@/components/icons';
 import { useToast } from '@/hooks/use-toast';
-import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 export default function Footer() {
   const { toast } = useToast();
   const [tooltipOpen, setTooltipOpen] = useState(false);
 
-  const email = "contact@estate.fund";
+  const email = "contact@theark.com";
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(email);
@@ -26,8 +25,13 @@ export default function Footer() {
         <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-balance">
           Partner with ESTATE.
         </h2>
+        <p className="mt-4 max-w-3xl mx-auto text-muted-foreground text-lg">
+          We invite the Qatar Investment Authority to partner with ESTATE in shaping the future of real estate across the MENA region. We are prepared to move forward with immediate execution upon your commitment.
+        </p>
         <div className="mt-8 text-muted-foreground text-lg space-y-2">
-          <p>John Doe, Managing Partner</p>
+          <p>For further discussion:</p>
+          <p>Contact Person Name</p>
+          <p>Title</p>
           <TooltipProvider>
             <Tooltip open={tooltipOpen} onOpenChange={setTooltipOpen}>
               <TooltipTrigger asChild>
@@ -43,7 +47,7 @@ export default function Footer() {
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
-          <p>+1 (555) 123-4567</p>
+          <p>(123) 456-7890</p>
         </div>
         <div className="mt-16 flex justify-center items-center space-x-8 text-white">
           <EstateLogo className="h-5 w-auto" />

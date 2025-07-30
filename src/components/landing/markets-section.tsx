@@ -13,53 +13,53 @@ const markets = [
     image: 'https://placehold.co/1920x1080.png',
     aiHint: 'modern architecture Egypt',
     data: [
-      { metric: 'Population Growth', value: '2.5% Annually' },
-      { metric: 'Key Sector', value: 'Residential & Logistics' },
-      { metric: 'Govt. Initiative', value: 'New Administrative Capital' },
+      { metric: 'FDI Inflow', value: '$46.1 Billion (Past Year)' },
+      { metric: 'Residential Price Surge', value: 'Up to +95% YoY' },
+      { metric: 'Prime Rental Yields', value: '13.33%' },
     ],
   },
   {
     name: 'UAE',
-    title: 'The Global Hub',
+    title: 'The Global Gateway',
     image: 'https://placehold.co/1920x1080.png',
     aiHint: 'Dubai skyline night',
     data: [
-      { metric: 'Economic Diversification', value: 'Non-oil sector 70%+' },
-      { metric: 'Key Sector', value: 'Prime Commercial & Hospitality' },
-      { metric: 'Foreign Investment', value: 'Top Regional Recipient' },
+      { metric: 'FDI Inflow (2023)', value: '$30.7 Billion' },
+      { metric: 'Dubai Sales Growth', value: '+20% in 2024' },
+      { metric: 'Industrial Rent Growth', value: '+28% YoY' },
     ],
   },
   {
     name: 'KSA',
-    title: 'The Visionary Kingdom',
+    title: 'Visionary Transformation',
     image: 'https://placehold.co/1920x1080.png',
     aiHint: 'futuristic architecture Riyadh',
     data: [
-      { metric: 'Giga-Projects', value: 'NEOM, Red Sea Global' },
-      { metric: 'Key Sector', value: 'Entertainment & Tourism' },
-      { metric: 'Target', value: '100M Tourists by 2030' },
+      { metric: 'Riyadh Sales Growth', value: '+10% YoY (H1 2024)' },
+      { metric: 'Riyadh Rental Yields', value: 'Avg. 8.89%' },
+      { metric: 'Housing Shortfall', value: '1.5 Million Units' },
     ],
   },
    {
     name: 'Qatar',
-    title: 'The LNG Powerhouse',
+    title: 'Post-World Cup Momentum',
     image: 'https://placehold.co/1920x1080.png',
     aiHint: 'Doha modern architecture',
     data: [
-      { metric: 'Wealth', value: 'Highest GDP per capita' },
-      { metric: 'Key Sector', value: 'Luxury Retail & Offices' },
-      { metric: 'Infrastructure', value: 'World Cup Legacy' },
+      { metric: 'Future GDP Growth', value: 'Forecast +14.2% (2027)' },
+      { metric: 'Legal Framework', value: '100% Foreign Ownership (Designated Zones)' },
+      { metric: 'Population Growth', value: '+2.8% Annually (Doha)' },
     ],
   },
    {
     name: 'Oman',
-    title: 'The Rising Star',
+    title: 'Emerging Potential',
     image: 'https://placehold.co/1920x1080.png',
     aiHint: 'Oman landscape modern',
     data: [
-      { metric: 'Vision 2040', value: 'Economic Modernization' },
-      { metric: 'Key Sector', value: 'Integrated Tourism Complexes' },
-      { metric: 'Investment Law', value: '100% Foreign Ownership' },
+      { metric: 'Economic Driver', value: 'Vision 2040' },
+      { metric: 'Expat Population Growth', value: '+33% Spike (by 2023)' },
+      { metric: 'Market Dynamic', value: 'Lower Entry Threshold' },
     ],
   },
 ];
@@ -101,6 +101,9 @@ const MarketsSection = () => {
   return (
     <section ref={scrollContainerRef} className="relative h-[300vh] bg-black">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
+        <div className="absolute top-16 left-1/2 -translate-x-1/2 z-20 text-center">
+            <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter">Deep Dive</h2>
+        </div>
         <div ref={contentRef} className="flex h-full w-full overflow-x-auto snap-x snap-mandatory"
             style={{ scrollbarWidth: 'none', 'msOverflowStyle': 'none' }}>
             {markets.map((market, index) => (

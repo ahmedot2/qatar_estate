@@ -3,16 +3,18 @@ import { Table, TableBody, TableCell, TableRow, TableHead, TableHeader } from "@
 
 const partnershipData = {
   qiaMandate: [
-    "Long-term, sustainable value creation.",
-    "Diversification into high-growth emerging markets.",
-    "Partnerships with best-in-class operators.",
-    "Alignment with Qatar National Vision 2030."
+    "Economic Diversification",
+    "Long-Term Value Creation",
+    "Supporting Regional Growth",
+    "Investing in Real Assets",
+    "Commitment to Sustainability"
   ],
   estateStrategy: [
-    "7-10 year fund life targeting 18-22% IRR.",
-    "Focused on Egypt, UAE, KSA, Qatar, Oman.",
-    "On-the-ground team with deep regional expertise.",
-    "ESG integration as a core strategic pillar."
+    "Fueling non-oil growth sectors across the region.",
+    "A 7-10 year horizon focused on sustainable appreciation.",
+    "Investing directly in the infrastructure of key partners.",
+    "A pure-play on tangible, inflation-hedging real estate.",
+    "ESG is integrated into our core investment thesis."
   ]
 };
 
@@ -33,7 +35,7 @@ export default function PartnershipSection() {
 
       <div className="relative z-10 container mx-auto px-4 text-center">
         <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-balance">
-          Co-Architects of Regional Prosperity
+          A Synergistic Opportunity
         </h2>
         <p className="mt-4 max-w-3xl mx-auto text-muted-foreground text-lg">
           A partnership designed for synergistic growth, aligning the Qatar Investment Authority&apos;s global mandate with ESTATE Fund&apos;s regional expertise and strategic focus.

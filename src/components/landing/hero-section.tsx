@@ -2,15 +2,15 @@ import Image from 'next/image';
 import AnimatedCounter from '../animated-counter';
 
 const metrics = [
-  { value: 1, label: "Billion Fund Size", symbol: "$" },
-  { value: 20, label: "Target IRR", symbol: "%" },
-  { value: 2.2, label: "Equity Multiple", symbol: "x", decimals: 1 },
-  { value: 8, label: "Year Fund Term", symbol: " " },
+  { value: 1, label: "Fund Size (AUM)", symbol: "$", postSymbol: " Billion" },
+  { value: 18, label: "Target IRR (Net)", symbol: "", postSymbol: "% - 22%" },
+  { value: 2.0, label: "Target Equity Multiple", symbol: "", postSymbol: "x - 2.5x", decimals: 1 },
+  { value: 7, label: "Investment Horizon", symbol: "", postSymbol: " - 10 Years" },
 ];
 
 export default function HeroSection() {
   return (
-    <section className="relative h-screen min-h-[700px] flex flex-col justify-center items-center text-center text-white overflow-hidden">
+    <section className="relative h-screen min-h-[800px] flex flex-col justify-center items-center text-center text-white overflow-hidden">
       <div className="absolute inset-0 z-0">
         <Image
           src="https://placehold.co/1920x1080.png"
@@ -33,16 +33,18 @@ export default function HeroSection() {
         </p>
       </div>
 
-      <div className="relative z-10 container mx-auto px-4 mt-24">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div className="relative z-10 container mx-auto px-4 mt-16 md:mt-24">
+        <h2 className="text-lg uppercase tracking-widest text-muted-foreground mb-6">Fund at a Glance:</h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
           {metrics.map((metric, index) => (
             <div key={index} className="text-center p-4 border border-white/10 rounded-lg bg-black/20 backdrop-blur-sm">
               <p className="text-4xl md:text-6xl font-bold tracking-tighter">
-                {metric.symbol !== ' ' && metric.symbol}
-                <AnimatedCounter targetValue={metric.value * (metric.decimals ? 10 : 1)} startVisible={true} />
-                {metric.decimals && `.${(metric.value.toString().split('.')[1] || '').padEnd(metric.decimals, '0')}`}
-                {metric.symbol === '%' && '%'}
-                {metric.symbol === 'x' && 'x'}
+                {metric.symbol}
+                <AnimatedCounter 
+                  targetValue={metric.value * (metric.decimals ? 10 : 1)} 
+                  startVisible={true} 
+                />
+                {metric.postSymbol}
               </p>
               <p className="mt-2 text-sm text-muted-foreground uppercase tracking-widest">{metric.label}</p>
             </div>
