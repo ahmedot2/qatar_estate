@@ -64,7 +64,7 @@ export default function AiMockupSection() {
   };
 
   return (
-    <section className="py-24 sm:py-32 bg-black">
+    <section className="py-24 sm:py-32 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter">
@@ -78,7 +78,7 @@ export default function AiMockupSection() {
 
         <form onSubmit={handleSubmit} className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-            <Card className="bg-background/50 border-dashed border-2 h-full">
+            <Card className="bg-secondary/50 border-dashed border-2 h-full">
               <CardContent className="p-6 h-full">
                 <Label
                   htmlFor="blueprint-upload"
@@ -140,7 +140,7 @@ export default function AiMockupSection() {
                 )}
               </Button>
               <Card className={cn(
-                  "bg-background/50 transition-all duration-500", 
+                  "bg-secondary/50 transition-all duration-500", 
                   mockup || isLoading ? 'opacity-100' : 'opacity-0'
                 )}>
                 <CardContent className="p-6">

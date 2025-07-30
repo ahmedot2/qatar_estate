@@ -99,7 +99,7 @@ const MarketsSection = () => {
 
 
   return (
-    <section ref={scrollContainerRef} className="relative h-[300vh] bg-black">
+    <section ref={scrollContainerRef} className="relative h-[300vh] bg-background">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <div className="absolute top-16 left-1/2 -translate-x-1/2 z-20 text-center">
             <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter">Deep Dive</h2>
@@ -113,18 +113,18 @@ const MarketsSection = () => {
                         alt={market.title}
                         layout="fill"
                         objectFit="cover"
-                        className="opacity-20"
+                        className="opacity-10"
                         data-ai-hint={market.aiHint}
                     />
-                     <div className="absolute inset-0 bg-black/50" />
+                     <div className="absolute inset-0 bg-background/50" />
                     <div className="relative z-10 container mx-auto px-4">
-                        <Card className="bg-black/50 backdrop-blur-md border-white/20">
+                        <Card className="bg-background/50 backdrop-blur-md border-border/20">
                             <CardContent className="p-8 md:p-12">
                                 <h3 className="text-4xl md:text-6xl font-bold tracking-tighter">{market.name}: <span className="text-muted-foreground">{market.title}</span></h3>
                                 <Table className="mt-8">
                                     <TableBody>
                                         {market.data.map((d, i) => (
-                                            <TableRow key={i} className="border-white/10">
+                                            <TableRow key={i} className="border-border/10">
                                                 <TableCell className="font-semibold text-lg">{d.metric}</TableCell>
                                                 <TableCell className="text-right text-lg text-muted-foreground">{d.value}</TableCell>
                                             </TableRow>
@@ -144,7 +144,7 @@ const MarketsSection = () => {
               onClick={() => scrollToMarket(index)}
               className={cn(
                 'h-3 w-3 rounded-full transition-all duration-300',
-                activeIndex === index ? 'bg-white w-6' : 'bg-white/30 hover:bg-white/50'
+                activeIndex === index ? 'bg-primary w-6' : 'bg-primary/30 hover:bg-primary/50'
               )}
               aria-label={`Go to market ${index + 1}`}
             />

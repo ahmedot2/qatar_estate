@@ -20,7 +20,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-black border-t border-white/10 py-16 sm:py-24">
+    <footer className="bg-background border-t border-border/10 py-16 sm:py-24">
       <div className="container mx-auto px-4 text-center">
         <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-balance">
           Partner with ESTATE.
@@ -36,7 +36,7 @@ export default function Footer() {
             <Tooltip open={tooltipOpen} onOpenChange={setTooltipOpen}>
               <TooltipTrigger asChild>
                 <p 
-                  className="cursor-pointer hover:text-white transition-colors"
+                  className="cursor-pointer hover:text-primary transition-colors"
                   onClick={copyToClipboard}
                 >
                   {email}
@@ -49,9 +49,9 @@ export default function Footer() {
           </TooltipProvider>
           <p>(123) 456-7890</p>
         </div>
-        <div className="mt-16 flex justify-center items-center space-x-8 text-white">
+        <div className="mt-16 flex justify-center items-center space-x-8 text-primary">
           <EstateLogo className="h-5 w-auto" />
-          <div className="h-8 w-px bg-white/20"></div>
+          <div className="h-8 w-px bg-border/20"></div>
           <TheArkLogo className="h-5 w-auto" />
         </div>
         <p className="mt-16 text-sm text-muted-foreground">

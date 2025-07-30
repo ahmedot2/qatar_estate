@@ -11,14 +11,14 @@ const data = [
   { name: 'Oman', value: 5, justification: 'Emerging value-play with diversification benefits.' },
 ];
 
-const COLORS = ['#FFFFFF', '#B0B0B0', '#888888', '#606060', '#404040'];
+const COLORS = ['#111111', '#555555', '#888888', '#bbbbbb', '#eeeeee'];
 
 const renderActiveShape = (props: any) => {
   const { cx, cy, innerRadius, outerRadius, startAngle, endAngle, fill, payload } = props;
 
   return (
     <g>
-      <text x={cx} y={cy - 10} dy={8} textAnchor="middle" fill="#FFFFFF" className="text-2xl font-bold">
+      <text x={cx} y={cy - 10} dy={8} textAnchor="middle" fill="#111111" className="text-2xl font-bold">
         {`${payload.name} ${payload.value}%`}
       </text>
       <foreignObject x={cx - 100} y={cy + 5} width={200} height={100}>
@@ -34,7 +34,7 @@ const renderActiveShape = (props: any) => {
         startAngle={startAngle}
         endAngle={endAngle}
         fill={fill}
-        stroke="#000000"
+        stroke="#ffffff"
         strokeWidth={2}
       />
     </g>
@@ -54,7 +54,7 @@ export default function StrategySection() {
   };
 
   return (
-    <section className="py-24 sm:py-32 bg-black">
+    <section className="py-24 sm:py-32 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter">
@@ -80,7 +80,7 @@ export default function StrategySection() {
                 dataKey="value"
                 onMouseEnter={onPieEnter}
                 onMouseLeave={onPieLeave}
-                stroke="#000000"
+                stroke="#ffffff"
                 strokeWidth={4}
               >
                 {data.map((entry, index) => (

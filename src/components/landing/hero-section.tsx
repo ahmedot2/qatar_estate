@@ -10,7 +10,7 @@ const metrics = [
 
 export default function HeroSection() {
   return (
-    <section className="relative h-screen min-h-[800px] flex flex-col justify-center items-center text-center text-white overflow-hidden">
+    <section className="relative h-screen min-h-[800px] flex flex-col justify-center items-center text-center text-foreground overflow-hidden">
       <div className="absolute inset-0 z-0">
         <Image
           src="https://placehold.co/1920x1080.png"
@@ -21,7 +21,7 @@ export default function HeroSection() {
           priority
           data-ai-hint="brutalist concrete"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
       </div>
       
       <div className="relative z-10 container mx-auto px-4 flex flex-col items-center">
@@ -37,7 +37,7 @@ export default function HeroSection() {
         <h2 className="text-lg uppercase tracking-widest text-muted-foreground mb-6">Fund at a Glance:</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
           {metrics.map((metric, index) => (
-            <div key={index} className="text-center p-4 border border-white/10 rounded-lg bg-black/20 backdrop-blur-sm">
+            <div key={index} className="text-center p-4 border border-border/10 rounded-lg bg-background/20 backdrop-blur-sm">
               <p className="text-4xl md:text-6xl font-bold tracking-tighter">
                 {metric.symbol}
                 <AnimatedCounter 

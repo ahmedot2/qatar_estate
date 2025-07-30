@@ -50,7 +50,7 @@ const frameworkPillars = [
 
 export default function FrameworkSection() {
   return (
-    <section className="py-24 sm:py-32 bg-black">
+    <section className="py-24 sm:py-32 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter">
@@ -66,7 +66,7 @@ export default function FrameworkSection() {
             <AccordionItem key={pillar.value} value={pillar.value} className="border-b-0">
               <AccordionTrigger className="text-left hover:no-underline">
                 <div className="flex flex-col items-start space-y-4">
-                  <pillar.icon className="w-10 h-10 text-white" />
+                  <pillar.icon className="w-10 h-10 text-foreground" />
                   <h3 className="text-2xl font-semibold tracking-tight">{pillar.title}</h3>
                 </div>
               </AccordionTrigger>

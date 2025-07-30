@@ -20,17 +20,17 @@ const partnershipData = {
 
 export default function PartnershipSection() {
   return (
-    <section className="relative py-24 sm:py-32 bg-black text-white">
+    <section className="relative py-24 sm:py-32 bg-background text-foreground">
       <div className="absolute inset-0 z-0">
         <Image
           src="https://placehold.co/1920x1080.png"
           alt="Partners discussing architectural models"
           layout="fill"
           objectFit="cover"
-          className="opacity-15"
+          className="opacity-10"
           data-ai-hint="architects meeting"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/80"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/50 to-background/80"></div>
       </div>
 
       <div className="relative z-10 container mx-auto px-4 text-center">
@@ -43,12 +43,12 @@ export default function PartnershipSection() {
       </div>
 
       <div className="relative z-10 container mx-auto px-4 mt-16">
-        <div className="max-w-5xl mx-auto bg-black/30 backdrop-blur-md border border-white/10 rounded-lg overflow-hidden">
+        <div className="max-w-5xl mx-auto bg-background/30 backdrop-blur-md border border-border/10 rounded-lg overflow-hidden">
           <Table>
             <TableHeader>
-              <TableRow className="hover:bg-transparent border-b border-white/10">
-                <TableHead className="w-1/2 text-xl font-semibold text-white">QIA Mandate</TableHead>
-                <TableHead className="w-1/2 text-xl font-semibold text-white">ESTATE Strategy</TableHead>
+              <TableRow className="hover:bg-transparent border-b border-border/10">
+                <TableHead className="w-1/2 text-xl font-semibold text-foreground">QIA Mandate</TableHead>
+                <TableHead className="w-1/2 text-xl font-semibold text-foreground">ESTATE Strategy</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
