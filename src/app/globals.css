@@ -86,7 +86,6 @@
   }
   body {
     @apply bg-background text-foreground;
-    scroll-behavior: smooth;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -99,6 +98,24 @@
 
   p strong, span strong {
      @apply text-foreground; /* White for emphasized text within paragraphs */
+  }
+
+  .embla__slide {
+    transition: transform 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+    transform-style: preserve-3d;
+  }
+
+  .embla__slide.is-in-view {
+    transform: rotateY(0deg);
+  }
+
+  .embla__container.is-dragging .embla__slide {
+    transform: none;
+  }
+
+  .embla__slide:not(.is-in-view) {
+    transform: rotateY(-30deg);
+    transform-origin: left;
   }
 }
 
