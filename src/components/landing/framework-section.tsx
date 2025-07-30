@@ -1,0 +1,82 @@
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { FileSearch, Sparkles, ShieldCheck, Leaf } from "lucide-react";
+
+const frameworkPillars = [
+  {
+    icon: FileSearch,
+    title: "Due Diligence",
+    content: [
+      "Comprehensive market analysis and forecasting.",
+      "Rigorous legal and financial asset verification.",
+      "In-depth physical and environmental assessments."
+    ],
+    value: "item-1"
+  },
+  {
+    icon: Sparkles,
+    title: "Value Creation",
+    content: [
+      "Strategic asset repositioning and rebranding.",
+      "Targeted capital improvements and modernization.",
+      "Proactive tenant management and lease optimization."
+    ],
+    value: "item-2"
+  },
+  {
+    icon: ShieldCheck,
+    title: "Risk Management",
+    content: [
+      "Diversification across geographies and asset classes.",
+      "Hedging strategies against market volatility.",
+      "Structured financing to optimize leverage and returns."
+    ],
+    value: "item-3"
+  },
+  {
+    icon: Leaf,
+    title: "ESG Integration",
+    content: [
+      "Commitment to green building standards.",
+      "Focus on social impact and community engagement.",
+      "Transparent governance and reporting."
+    ],
+    value: "item-4"
+  }
+];
+
+export default function FrameworkSection() {
+  return (
+    <section className="py-24 sm:py-32 bg-black">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-16">
+          <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter">
+            Our Process
+          </h2>
+          <p className="mt-4 max-w-2xl mx-auto text-muted-foreground text-lg">
+            A disciplined framework designed to unlock value and mitigate risk at every stage of the investment lifecycle.
+          </p>
+        </div>
+        
+        <Accordion type="single" collapsible className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {frameworkPillars.map((pillar) => (
+            <AccordionItem key={pillar.value} value={pillar.value} className="border-b border-white/20">
+              <AccordionTrigger className="text-left hover:no-underline">
+                <div className="flex flex-col items-start space-y-4">
+                  <pillar.icon className="w-10 h-10 text-white" />
+                  <h3 className="text-2xl font-semibold tracking-tight">{pillar.title}</h3>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent>
+                <ul className="space-y-2 text-muted-foreground list-disc pl-5 pt-2">
+                  {pillar.content.map((item, index) => (
+                    <li key={index}>{item}</li>
+                  ))}
+                </ul>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </div>
+    </section>
+  );
+}

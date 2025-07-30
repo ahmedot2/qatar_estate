@@ -1,0 +1,67 @@
+"use client";
+
+import { useEffect, useRef, useState } from 'react';
+
+type AnimatedCounterProps = {
+  targetValue: number;
+  duration?: number;
+  className?: string;
+  startVisible?: boolean;
+};
+
+const AnimatedCounter = ({ targetValue, duration = 1000, className, startVisible = false }: AnimatedCounterProps) => {
+  const [currentValue, setCurrentValue] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const [isIntersecting, setIntersecting] = useState(startVisible);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIntersecting(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (ref.current && !startVisible) {
+      observer.observe(ref.current);
+    }
+
+    return () => observer.disconnect();
+  }, [ref, startVisible]);
+
+  useEffect(() => {
+    if (!isIntersecting) return;
+
+    let startTime: number;
+    const animate = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = timestamp - startTime;
+      const percentage = Math.min(progress / duration, 1);
+      
+      const easedValue = percentage < 0.5 
+        ? 4 * percentage * percentage * percentage 
+        : 1 - Math.pow(-2 * percentage + 2, 3) / 2;
+
+      setCurrentValue(Math.floor(easedValue * targetValue));
+
+      if (progress < duration) {
+        requestAnimationFrame(animate);
+      } else {
+        setCurrentValue(targetValue);
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }, [isIntersecting, targetValue, duration]);
+
+  return (
+    <span ref={ref} className={className}>
+      {currentValue.toLocaleString()}
+    </span>
+  );
+};
+
+export default AnimatedCounter;
