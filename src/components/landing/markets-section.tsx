@@ -1,12 +1,10 @@
 "use client";
 
-import { useRef, useEffect, useState, useCallback } from 'react';
+import { useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { Card, CardContent } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
-import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel"
-
 
 const markets = [
   {
@@ -67,35 +65,44 @@ const markets = [
 ];
 
 const MarketsSection = () => {
-  const [api, setApi] = useState<CarouselApi>()
-  const [scrollProgress, setScrollProgress] = useState(0)
-
-  const onSelect = useCallback((api: CarouselApi) => {
-    if (!api) return
-    const progress = Math.max(0, Math.min(1, api.scrollProgress()))
-    setScrollProgress(progress * 100)
-  }, [])
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const stickyContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!api) return
-    onSelect(api)
-    api.on("select", onSelect)
-    api.on("reInit", onSelect)
-  }, [api, onSelect])
+    const scrollContainer = scrollContainerRef.current;
+    if (!scrollContainer) return;
 
+    const handleScroll = () => {
+      const { top, height } = scrollContainer.getBoundingClientRect();
+      const scrollableHeight = height - window.innerHeight;
+      const progress = Math.max(0, Math.min(1, -top / scrollableHeight));
+      
+      const targetElement = stickyContainerRef.current;
+      if (targetElement) {
+        const totalWidth = targetElement.scrollWidth;
+        const translateX = progress * (window.innerWidth - totalWidth);
+        targetElement.style.transform = `translateX(${translateX}px)`;
+      }
+    };
+    
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   return (
-    <section className="bg-background">
-      <div className="container mx-auto px-4 pt-16 text-left">
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter">Deep Dive</h2>
-      </div>
-
-      <Carousel setApi={setApi} className="w-full group" opts={{loop: true}}>
-        <CarouselContent className="-ml-0">
-          {markets.map((market, index) => (
-            <CarouselItem key={index} className="pl-0 relative h-[70vh] md:h-[80vh]">
-              <div className="p-1 h-full w-full">
-                <div className="relative w-full h-full flex items-center justify-center p-4">
+    <section ref={scrollContainerRef} className="relative bg-background" style={{ height: `${markets.length * 100}vh` }}>
+      <div className="sticky top-0 h-screen overflow-hidden">
+        <div className="container mx-auto px-4 pt-16 text-left h-full flex flex-col justify-center">
+            <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter absolute top-16 left-4 z-20">Deep Dive</h2>
+        </div>
+        
+        <div ref={stickyContainerRef} className="absolute top-0 left-0 h-full flex items-center" style={{ width: `${markets.length * 100}vw` }}>
+            {markets.map((market, index) => (
+                <div key={index} className="relative w-screen h-screen flex items-center justify-center p-4">
                   <Image
                       src={market.image}
                       alt={market.title}
@@ -123,19 +130,8 @@ const MarketsSection = () => {
                       </Card>
                   </div>
                 </div>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-      </Carousel>
-
-      <div className="container mx-auto px-4 py-10">
-          <div className="w-full h-1 bg-border/20 rounded-full">
-              <div 
-                  className="h-1 bg-foreground rounded-full transition-all duration-300" 
-                  style={{ width: `${scrollProgress}%` }}
-              ></div>
-          </div>
+            ))}
+        </div>
       </div>
     </section>
   );
