@@ -17,9 +17,9 @@ export default function MetricsSection() {
             <Image
               src={metric.image}
               alt={metric.label}
-              layout="fill"
-              objectFit="cover"
-              className="opacity-20"
+              width={600}
+              height={600}
+              className="absolute inset-0 w-full h-full object-cover opacity-20"
               data-ai-hint={metric.aiHint}
             />
              <div className="absolute inset-0 bg-black/30"></div>
@@ -27,7 +27,8 @@ export default function MetricsSection() {
               <h3 className="text-5xl md:text-7xl font-bold tracking-tighter">
                 {metric.symbol}
                 <AnimatedCounter 
-                  targetValue={metric.value * (metric.decimals ? 10 : 1)} 
+                  targetValue={metric.value * (metric.decimals > 0 ? 10 : 1)} 
+                  decimals={metric.decimals}
                 />
                 {metric.postSymbol}
               </h3>

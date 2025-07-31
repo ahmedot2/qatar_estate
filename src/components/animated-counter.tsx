@@ -7,9 +7,10 @@ type AnimatedCounterProps = {
   duration?: number;
   className?: string;
   startVisible?: boolean;
+  decimals?: number;
 };
 
-const AnimatedCounter = ({ targetValue, duration = 1000, className, startVisible = false }: AnimatedCounterProps) => {
+const AnimatedCounter = ({ targetValue, duration = 1000, className, startVisible = false, decimals = 0 }: AnimatedCounterProps) => {
   const [currentValue, setCurrentValue] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   const [isIntersecting, setIntersecting] = useState(startVisible);
@@ -45,7 +46,7 @@ const AnimatedCounter = ({ targetValue, duration = 1000, className, startVisible
         ? 4 * percentage * percentage * percentage 
         : 1 - Math.pow(-2 * percentage + 2, 3) / 2;
 
-      setCurrentValue(Math.floor(easedValue * targetValue));
+      setCurrentValue(easedValue * targetValue);
 
       if (progress < duration) {
         requestAnimationFrame(animate);
@@ -57,9 +58,14 @@ const AnimatedCounter = ({ targetValue, duration = 1000, className, startVisible
     requestAnimationFrame(animate);
   }, [isIntersecting, targetValue, duration]);
 
+  const displayValue = (currentValue / Math.pow(10, decimals)).toLocaleString(undefined, {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+
   return (
     <span ref={ref} className={className}>
-      {currentValue.toLocaleString()}
+      {displayValue}
     </span>
   );
 };
