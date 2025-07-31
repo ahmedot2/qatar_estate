@@ -4,11 +4,6 @@ export default function ThesisSection() {
   return (
     <section className="py-24 sm:py-32 bg-background">
       <div className="container mx-auto px-4">
-        <div className="text-left mb-24 max-w-4xl">
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter">
-            The Strategic Imperative
-          </h2>
-        </div>
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-16">
           <div className="lg:col-span-2 space-y-8 text-lg">
             <div className="max-w-xl">
@@ -39,7 +34,7 @@ export default function ThesisSection() {
                   <h3 className="text-xl font-bold text-foreground mb-2">Global Capital Magnet</h3>
                   <p>
                     The GCC&apos;s &apos;safe haven&apos; status is attracting unprecedented foreign capital and talent.<br/>
-                    <strong>Data Point: Projected Nonresident Inflows: $202 Billion by 2025</strong>
+                    <strong>Data Point: Projected Nonresident Inflows: $202B by 2025</strong>
                   </p>
                 </div>
                  <div>

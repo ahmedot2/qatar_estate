@@ -1,6 +1,7 @@
 import Header from '@/components/landing/header';
 import HeroSection from '@/components/landing/hero-section';
 import MetricsSection from '@/components/landing/metrics-section';
+import StrategicImperativeSection from '@/components/landing/strategic-imperative-section';
 import ThesisSection from '@/components/landing/thesis-section';
 import StrategySection from '@/components/landing/strategy-section';
 import MarketsSection from '@/components/landing/markets-section';
@@ -15,6 +16,7 @@ export default function Home() {
       <main className="flex-1">
         <HeroSection />
         <MetricsSection />
+        <StrategicImperativeSection />
         <ThesisSection />
         <StrategySection />
         <MarketsSection />
