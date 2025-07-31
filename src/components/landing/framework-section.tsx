@@ -1,8 +1,13 @@
+"use client";
+
+import { useState, useEffect, useRef } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { FileSearch, Sparkles, ShieldCheck, Leaf } from "lucide-react";
+import { cn } from '@/lib/utils';
 
 const frameworkPillars = [
   {
+    id: "item-1",
     icon: FileSearch,
     title: "DUE DILIGENCE",
     content: [
@@ -11,9 +16,9 @@ const frameworkPillars = [
       "On-the-Ground Market Validation",
       "Comprehensive Technical & Legal Review"
     ],
-    value: "item-1"
   },
   {
+    id: "item-2",
     icon: Sparkles,
     title: "VALUE CREATION",
     content: [
@@ -22,9 +27,9 @@ const frameworkPillars = [
       "Strategic Repositioning to Elevate Asset Class",
       "Integrated Brokerage for Optimal Occupancy & Exits"
     ],
-    value: "item-2"
   },
   {
+    id: "item-3",
     icon: ShieldCheck,
     title: "RISK MANAGEMENT",
     content: [
@@ -33,9 +38,9 @@ const frameworkPillars = [
       "Focus on Resilient 'Safe Haven' GCC Markets",
       "Tier-1 Developer Partnerships & Rigorous Monitoring"
     ],
-    value: "item-3"
   },
   {
+    id: "item-4",
     icon: Leaf,
     title: "ESG INTEGRATION",
     content: [
@@ -44,11 +49,42 @@ const frameworkPillars = [
       "Transparent Reporting Aligned with GRESB, TCFD",
       "A Core Driver of Asset Resilience & Financial Performance"
     ],
-    value: "item-4"
   }
 ];
 
 export default function FrameworkSection() {
+  const [activeItem, setActiveItem] = useState(frameworkPillars[0].id);
+  const pillarRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('data-id');
+            if (id) {
+              setActiveItem(id);
+            }
+          }
+        });
+      },
+      {
+        rootMargin: '-50% 0px -50% 0px',
+        threshold: 0
+      }
+    );
+
+    pillarRefs.current.forEach((ref) => {
+      if (ref) observer.observe(ref);
+    });
+
+    return () => {
+      pillarRefs.current.forEach((ref) => {
+        if (ref) observer.unobserve(ref);
+      });
+    };
+  }, []);
+
   return (
     <section className="py-24 sm:py-32 bg-background">
       <div className="container mx-auto px-4">
@@ -61,23 +97,25 @@ export default function FrameworkSection() {
           </p>
         </div>
         
-        <Accordion type="single" collapsible defaultValue="item-1" className="w-full max-w-5xl">
-          {frameworkPillars.map((pillar) => (
-            <AccordionItem key={pillar.value} value={pillar.value} className="border-border/20 transition-opacity duration-300 data-[state=closed]:opacity-50">
-              <AccordionTrigger>
-                <div className="flex items-center space-x-6 text-left">
-                  <pillar.icon className="w-10 h-10 text-foreground" />
-                  <h3 className="text-2xl lg:text-3xl font-semibold tracking-tight text-foreground">{pillar.title}</h3>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="pl-[76px]">
-                <ul className="space-y-2 list-disc pl-5 pt-2">
-                  {pillar.content.map((item, index) => (
-                    <li key={index}>{item}</li>
-                  ))}
-                </ul>
-              </AccordionContent>
-            </AccordionItem>
+        <Accordion type="single" value={activeItem} collapsible className="w-full max-w-5xl">
+          {frameworkPillars.map((pillar, index) => (
+             <div key={pillar.id} ref={el => pillarRefs.current[index] = el} data-id={pillar.id}>
+                <AccordionItem value={pillar.id} className={cn("border-border/20 transition-opacity duration-300", activeItem !== pillar.id && "opacity-50")}>
+                  <AccordionTrigger>
+                    <div className="flex items-center space-x-6 text-left">
+                      <pillar.icon className="w-10 h-10 text-foreground" />
+                      <h3 className="text-2xl lg:text-3xl font-semibold tracking-tight text-foreground">{pillar.title}</h3>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="pl-[76px]">
+                    <ul className="space-y-2 list-disc pl-5 pt-2">
+                      {pillar.content.map((item, itemIndex) => (
+                        <li key={itemIndex}>{item}</li>
+                      ))}
+                    </ul>
+                  </AccordionContent>
+                </AccordionItem>
+             </div>
           ))}
         </Accordion>
       </div>
