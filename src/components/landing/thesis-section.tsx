@@ -58,10 +58,8 @@ export default function ThesisSection() {
                 alt={point.title}
                 layout="fill"
                 objectFit="cover"
-                className="opacity-20"
                 data-ai-hint={point.aiHint}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
               <div className="relative z-10 container mx-auto px-4 w-full">
                 <div className={`max-w-2xl ${index % 2 === 0 ? 'ml-auto text-right' : 'mr-auto text-left'}`}>
                   <h3 className="text-4xl md:text-6xl font-bold text-foreground mb-4 tracking-tight" style={{textShadow: '2px 2px 8px rgba(0,0,0,0.7)'}}>{point.title}</h3>
