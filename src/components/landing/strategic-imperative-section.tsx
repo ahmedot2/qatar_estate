@@ -1,3 +1,4 @@
+
 export default function StrategicImperativeSection() {
   return (
     <section className="relative h-[60vh] min-h-[500px] flex flex-col justify-center text-foreground overflow-hidden">
@@ -20,7 +21,7 @@ export default function StrategicImperativeSection() {
         <div className="max-w-4xl">
           <div className="animate-fade-in-slow text-left">
             <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter">
-              The Strategic Imperative
+              A Region Reimagined
             </h2>
           </div>
         </div>
