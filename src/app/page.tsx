@@ -5,7 +5,6 @@ import StrategySection from '@/components/landing/strategy-section';
 import MarketsSection from '@/components/landing/markets-section';
 import FrameworkSection from '@/components/landing/framework-section';
 import PartnershipSection from '@/components/landing/partnership-section';
-import AiMockupSection from '@/components/landing/ai-mockup-section';
 import Footer from '@/components/landing/footer';
 
 export default function Home() {
@@ -19,7 +18,6 @@ export default function Home() {
         <MarketsSection />
         <FrameworkSection />
         <PartnershipSection />
-        <AiMockupSection />
       </main>
       <Footer />
     </div>
