@@ -3,7 +3,7 @@ import AnimatedCounter from '../animated-counter';
 
 export default function HeroSection() {
   return (
-    <section className="relative h-screen min-h-[900px] flex flex-col justify-center text-foreground overflow-hidden">
+    <section className="relative h-screen min-h-[900px] flex flex-col justify-end text-foreground overflow-hidden pb-32">
       <div className="absolute inset-0 z-0">
         <video 
             autoPlay 
