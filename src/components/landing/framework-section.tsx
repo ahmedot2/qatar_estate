@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
@@ -97,7 +98,7 @@ export default function FrameworkSection() {
           </p>
         </div>
         
-        <Accordion type="single" value={activeItem} collapsible className="w-full max-w-5xl">
+        <Accordion type="single" value={activeItem} onValueChange={setActiveItem} collapsible className="w-full max-w-5xl">
           {frameworkPillars.map((pillar, index) => (
              <div key={pillar.id} ref={el => pillarRefs.current[index] = el} data-id={pillar.id}>
                 <AccordionItem value={pillar.id} className={cn("border-border/20 transition-opacity duration-300", activeItem !== pillar.id && "opacity-50")}>
