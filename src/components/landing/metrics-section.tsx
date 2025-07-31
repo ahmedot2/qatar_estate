@@ -22,12 +22,11 @@ export default function MetricsSection() {
               className="absolute inset-0 w-full h-full object-cover opacity-20"
               data-ai-hint={metric.aiHint}
             />
-             <div className="absolute inset-0 bg-black/30"></div>
             <div className="relative z-10">
               <h3 className="text-5xl md:text-7xl font-bold tracking-tighter">
                 {metric.symbol}
                 <AnimatedCounter 
-                  targetValue={metric.value * (metric.decimals > 0 ? 10 : 1)} 
+                  targetValue={metric.value * (metric.decimals > 0 ? Math.pow(10, metric.decimals) : 1)} 
                   decimals={metric.decimals}
                 />
                 {metric.postSymbol}
