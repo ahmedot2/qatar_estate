@@ -56,6 +56,11 @@ export default function StrategySection() {
   return (
     <section className="py-24 sm:py-32 bg-background">
       <div className="container mx-auto px-4">
+        <div className="text-left mb-16 max-w-4xl">
+           <p className="mt-4 max-w-2xl text-lg text-balance">
+              Strategic allocation across key MENA markets to optimize for growth, stability, and long-term value creation.
+            </p>
+        </div>
         <div className="w-full h-[500px] relative">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>

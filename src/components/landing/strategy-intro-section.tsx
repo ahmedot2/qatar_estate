@@ -23,9 +23,6 @@ export default function StrategyIntroSection() {
             <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter">
               Strategic Allocation
             </h2>
-             <p className="mt-4 max-w-2xl text-lg text-balance">
-              Strategic allocation across key MENA markets to optimize for growth, stability, and long-term value creation.
-            </p>
           </div>
         </div>
       </div>
