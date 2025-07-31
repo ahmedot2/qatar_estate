@@ -19,9 +19,10 @@ export default function MetricsSection() {
               alt={metric.label}
               width={600}
               height={600}
-              className="absolute inset-0 w-full h-full object-cover opacity-20"
+              className="absolute inset-0 w-full h-full object-cover"
               data-ai-hint={metric.aiHint}
             />
+             <div className="absolute inset-0 bg-black/30"></div>
             <div className="relative z-10">
               <h3 className="text-5xl md:text-7xl font-bold tracking-tighter">
                 {metric.symbol}
