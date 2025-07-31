@@ -15,6 +15,13 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
+
   return (
     <header
       className={cn(
@@ -25,9 +32,11 @@ export default function Header() {
       <div className="container mx-auto px-4">
         <div className="flex h-20 items-center justify-between">
           <div className="flex-1 flex justify-start">
+            <button onClick={scrollToTop} aria-label="Scroll to top">
              <EstateLogo className={cn(
                "h-5 w-auto transition-opacity duration-300 text-foreground"
              )} />
+            </button>
           </div>
           <nav className="flex-1 flex justify-center">
              {/* Navigation can be added here */}
