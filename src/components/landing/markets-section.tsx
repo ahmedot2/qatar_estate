@@ -96,10 +96,6 @@ const MarketsSection = () => {
   return (
     <section ref={scrollContainerRef} className="relative bg-background" style={{ height: `${markets.length * 100}vh` }}>
       <div className="sticky top-0 h-screen overflow-hidden">
-        <div className="container mx-auto px-4 pt-16 text-left h-full flex flex-col justify-center">
-            <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter absolute top-16 left-4 z-20">Deep Dive</h2>
-        </div>
-        
         <div ref={stickyContainerRef} className="absolute top-0 left-0 h-full flex items-center" style={{ width: `${markets.length * 100}vw` }}>
             {markets.map((market, index) => (
                 <div key={index} className="relative w-screen h-screen flex items-center justify-center p-4">
