@@ -3,6 +3,7 @@ import HeroSection from '@/components/landing/hero-section';
 import MetricsSection from '@/components/landing/metrics-section';
 import StrategicImperativeSection from '@/components/landing/strategic-imperative-section';
 import ThesisSection from '@/components/landing/thesis-section';
+import StrategyIntroSection from '@/components/landing/strategy-intro-section';
 import StrategySection from '@/components/landing/strategy-section';
 import MarketsSection from '@/components/landing/markets-section';
 import FrameworkSection from '@/components/landing/framework-section';
@@ -18,6 +19,7 @@ export default function Home() {
         <MetricsSection />
         <StrategicImperativeSection />
         <ThesisSection />
+        <StrategyIntroSection />
         <StrategySection />
         <MarketsSection />
         <FrameworkSection />
