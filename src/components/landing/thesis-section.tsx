@@ -35,17 +35,18 @@ export default function ThesisSection() {
   return (
     <section className="py-24 sm:py-32 bg-background">
       <div className="container mx-auto px-4">
-        <div className="max-w-xl mb-24 text-lg">
+        <div className="max-w-4xl mb-24">
           <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-8">
             The Thesis
           </h2>
-          <p>
-            A unique confluence of ambitious economic diversification, demographic tailwinds, and pro-investment reforms is reshaping the MENA real estate landscape. Passive investment is no longer sufficient.
-          </p>
-          <br/>
-          <p>
-            ESTATE is engineered to actively capture this once-in-a-generation value creation opportunity, built on a foundation of profound, synchronized growth.
-          </p>
+          <div className="text-lg space-y-4 text-balance">
+            <p>
+              A unique confluence of ambitious economic diversification, demographic tailwinds, and pro-investment reforms is reshaping the MENA real estate landscape. Passive investment is no longer sufficient.
+            </p>
+            <p>
+              ESTATE is engineered to actively capture this once-in-a-generation value creation opportunity, built on a foundation of profound, synchronized growth.
+            </p>
+          </div>
         </div>
       </div>
       
