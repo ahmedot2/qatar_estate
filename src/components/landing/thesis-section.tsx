@@ -61,15 +61,15 @@ export default function ThesisSection() {
                 className="opacity-20"
                 data-ai-hint={point.aiHint}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
               <div className="relative z-10 container mx-auto px-4 w-full">
                 <div className={`max-w-2xl ${index % 2 === 0 ? 'ml-auto text-right' : 'mr-auto text-left'}`}>
-                  <h3 className="text-4xl md:text-6xl font-bold text-foreground mb-4 tracking-tight">{point.title}</h3>
-                  <p className="text-lg md:text-xl text-balance">
+                  <h3 className="text-4xl md:text-6xl font-bold text-foreground mb-4 tracking-tight" style={{textShadow: '2px 2px 8px rgba(0,0,0,0.7)'}}>{point.title}</h3>
+                  <p className="text-lg md:text-xl text-balance text-white" style={{textShadow: '1px 1px 6px rgba(0,0,0,0.7)'}}>
                     {point.description}
                   </p>
                   {point.dataPoint && (
-                     <p className="mt-4 text-sm md:text-base text-muted-foreground"><strong>Data Point:</strong> {point.dataPoint}</p>
+                     <p className="mt-4 text-sm md:text-base text-muted-foreground" style={{textShadow: '1px 1px 4px rgba(0,0,0,0.7)'}}><strong>Data Point:</strong> {point.dataPoint}</p>
                   )}
                 </div>
               </div>
