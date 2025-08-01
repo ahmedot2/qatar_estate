@@ -96,8 +96,8 @@ const MarketsSection = () => {
       <div ref={slider} className="h-screen flex" style={{ width: `${markets.length * 100}vw` }}>
         {markets.map((market, index) => (
           <div key={index} className="panel relative w-screen h-screen flex-shrink-0">
-            <div className="flex w-full h-full items-stretch flex-row">
-              <div className="relative w-1/2 h-full">
+            <div className="flex w-full h-full items-stretch flex-col md:flex-row">
+              <div className="relative w-full h-1/3 md:w-1/2 md:h-full">
                  <Image
                     src={market.image}
                     alt={market.title}
@@ -107,7 +107,7 @@ const MarketsSection = () => {
                 />
                  <div className="absolute inset-0 bg-black/10"></div>
               </div>
-              <div className="w-1/2 h-full flex items-center justify-center p-8 md:p-12 lg:p-16">
+              <div className="w-full h-2/3 md:w-1/2 md:h-full flex items-center justify-center p-8 md:p-12 lg:p-16">
                 <div className="max-w-md w-full">
                   <h3 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">{market.name}: <span className="text-muted-foreground">{market.title}</span></h3>
                   <Table className="mt-8">
