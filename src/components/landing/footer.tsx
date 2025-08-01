@@ -8,9 +8,6 @@ export default function Footer() {
     <footer className="bg-background border-t border-border/10 py-16 sm:py-24">
       <div className="container mx-auto px-4 text-left">
         <div className="max-w-4xl">
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-balance text-foreground">
-              Partner with ESTATE.
-            </h2>
             <p className="mt-4 max-w-3xl text-lg">
               We invite the Qatar Investment Authority to partner with ESTATE in shaping the future of real estate across the MENA region. We are prepared to move forward with immediate execution upon your commitment.
             </p>

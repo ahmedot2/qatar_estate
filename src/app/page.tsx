@@ -11,6 +11,7 @@ import FrameworkIntroSection from '@/components/landing/framework-intro-section'
 import FrameworkSection from '@/components/landing/framework-section';
 import PartnershipIntroSection from '@/components/landing/partnership-intro-section';
 import PartnershipSection from '@/components/landing/partnership-section';
+import ContactIntroSection from '@/components/landing/contact-intro-section';
 import Footer from '@/components/landing/footer';
 
 export default function Home() {
@@ -30,6 +31,7 @@ export default function Home() {
         <FrameworkSection />
         <PartnershipIntroSection />
         <PartnershipSection />
+        <ContactIntroSection />
       </main>
       <Footer />
     </div>
