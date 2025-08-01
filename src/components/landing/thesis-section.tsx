@@ -66,9 +66,9 @@ export default function ThesisSection() {
             <div className="flex flex-col justify-center p-8 md:p-12 lg:p-16">
                 <div className="max-w-md">
                   <h3 className="text-4xl md:text-5xl font-bold text-foreground mb-4 tracking-tight">{point.title}</h3>
-                  <p className="text-lg md:text-xl text-balance">
+                  <ScrollReveal textClassName="text-lg md:text-xl text-balance">
                     {point.description}
-                  </p>
+                  </ScrollReveal>
                   {point.dataPoint && (
                      <p className="mt-4 text-sm md:text-base text-muted-foreground"><strong>Data Point:</strong> {point.dataPoint}</p>
                   )}
