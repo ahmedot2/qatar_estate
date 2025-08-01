@@ -128,3 +128,25 @@
     text-wrap: balance;
   }
 }
+
+/* From text-type.css */
+.text-type {
+  display: inline;
+  position: relative;
+}
+
+.text-type__cursor {
+  display: inline-block;
+  margin-left: 2px;
+  opacity: 1;
+  animation: blink 0.7s infinite;
+  color: inherit;
+}
+
+.text-type__cursor--hidden {
+  opacity: 0;
+}
+
+.text-type__content {
+  white-space: pre-wrap; 
+}

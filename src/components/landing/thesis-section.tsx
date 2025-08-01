@@ -1,4 +1,5 @@
 import Image from "next/image";
+import TextType from "../text-type";
 
 const thesisPoints = [
   {
@@ -31,6 +32,11 @@ const thesisPoints = [
   }
 ];
 
+const thesisText = [
+    "A unique confluence of ambitious economic diversification, demographic tailwinds, and pro-investment reforms is reshaping the MENA real estate landscape. Passive investment is no longer sufficient.",
+    "ESTATE is engineered to actively capture this once-in-a-generation value creation opportunity, built on a foundation of profound, synchronized growth."
+];
+
 export default function ThesisSection() {
   return (
     <section className="py-24 sm:py-32 bg-background">
@@ -40,12 +46,14 @@ export default function ThesisSection() {
             The Thesis
           </h2>
           <div className="text-lg space-y-4 text-balance">
-            <p>
-              A unique confluence of ambitious economic diversification, demographic tailwinds, and pro-investment reforms is reshaping the MENA real estate landscape. Passive investment is no longer sufficient.
-            </p>
-            <p>
-              ESTATE is engineered to actively capture this once-in-a-generation value creation opportunity, built on a foundation of profound, synchronized growth.
-            </p>
+             <TextType 
+                text={thesisText}
+                as="p"
+                typingSpeed={20}
+                pauseDuration={1500}
+                startOnVisible={true}
+                loop={false}
+             />
           </div>
         </div>
       </div>
