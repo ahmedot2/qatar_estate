@@ -99,7 +99,7 @@ const MarketsSection = () => {
         <div ref={stickyContainerRef} className="absolute top-0 left-0 h-full flex items-center" style={{ width: `${markets.length * 100}vw` }}>
             {markets.map((market, index) => (
                 <div key={index} className="relative w-screen h-screen flex items-center justify-center">
-                  <div className={cn("flex w-full h-full items-stretch", index % 2 === 1 ? 'flex-row-reverse' : 'flex-row')}>
+                  <div className="flex w-full h-full items-stretch flex-row">
                     <div className="relative w-1/2 h-full">
                        <Image
                           src={market.image}
