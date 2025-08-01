@@ -35,9 +35,6 @@ export default function PartnershipSection() {
 
       <div className="relative z-10 container mx-auto px-4 text-left">
         <div className="max-w-4xl">
-            <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-balance">
-              A Synergistic Opportunity
-            </h2>
             <p className="mt-4 max-w-3xl text-lg text-balance">
               A partnership designed for synergistic growth, aligning the Qatar Investment Authority&apos;s global mandate with ESTATE Fund&apos;s regional expertise and strategic focus.
             </p>
