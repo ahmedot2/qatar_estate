@@ -14,6 +14,7 @@ export default function HeroSection() {
             className="w-full h-full object-cover"
             poster="https://placehold.co/1920x1080.png"
             data-ai-hint="light on concrete"
+            style={{ transform: 'translateZ(0)' }}
         >
           <source src="/videos/hero-background.mp4" type="video/mp4" />
         </video>
