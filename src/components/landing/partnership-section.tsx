@@ -1,5 +1,9 @@
+
+"use client";
+
 import Image from "next/image";
 import { Table, TableBody, TableCell, TableRow, TableHead, TableHeader } from "@/components/ui/table";
+import TextType from "../text-type";
 
 const partnershipData = {
   qiaMandate: [
@@ -19,6 +23,8 @@ const partnershipData = {
 };
 
 export default function PartnershipSection() {
+  const partnershipText = "A partnership designed for synergistic growth, aligning the Qatar Investment Authority's global mandate with ESTATE Fund's regional expertise and strategic focus.";
+  
   return (
     <section className="relative py-24 sm:py-32 bg-background text-foreground">
       <div className="absolute inset-0 z-0">
@@ -35,9 +41,15 @@ export default function PartnershipSection() {
 
       <div className="relative z-10 container mx-auto px-4 text-left">
         <div className="max-w-4xl">
-            <p className="mt-4 max-w-3xl text-lg text-balance">
-              A partnership designed for synergistic growth, aligning the Qatar Investment Authority&apos;s global mandate with ESTATE Fund&apos;s regional expertise and strategic focus.
-            </p>
+            <div className="mt-4 max-w-3xl text-lg text-balance">
+              <TextType 
+                text={partnershipText}
+                as="p"
+                typingSpeed={20}
+                startOnVisible={true}
+                loop={false}
+              />
+            </div>
         </div>
       </div>
 
