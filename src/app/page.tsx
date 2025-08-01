@@ -7,6 +7,7 @@ import StrategyIntroSection from '@/components/landing/strategy-intro-section';
 import StrategySection from '@/components/landing/strategy-section';
 import MarketsIntroSection from '@/components/landing/markets-intro-section';
 import MarketsSection from '@/components/landing/markets-section';
+import FrameworkIntroSection from '@/components/landing/framework-intro-section';
 import FrameworkSection from '@/components/landing/framework-section';
 import PartnershipSection from '@/components/landing/partnership-section';
 import Footer from '@/components/landing/footer';
@@ -24,6 +25,7 @@ export default function Home() {
         <StrategySection />
         <MarketsIntroSection />
         <MarketsSection />
+        <FrameworkIntroSection />
         <FrameworkSection />
         <PartnershipSection />
       </main>

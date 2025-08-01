@@ -90,9 +90,6 @@ export default function FrameworkSection() {
     <section className="py-24 sm:py-32 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-left mb-16 max-w-4xl">
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter">
-            Our Integrated Framework
-          </h2>
           <p className="mt-4 max-w-2xl text-lg text-balance">
             A disciplined framework designed to unlock value and mitigate risk at every stage of the investment lifecycle.
           </p>
