@@ -1,15 +1,25 @@
 "use client";
 
 import { EstateLogo, TheArkLogo } from '@/components/icons';
+import DecryptedText from '../decrypted-text';
 
 export default function Footer() {
+  const invitationText = "We invite the Qatar Investment Authority to partner with ESTATE in shaping the future of real estate across the MENA region. We are prepared to move forward with immediate execution upon your commitment.";
 
   return (
     <footer className="bg-background border-t border-border/10 py-16 sm:py-24">
       <div className="container mx-auto px-4 text-left">
         <div className="max-w-4xl">
             <p className="mt-4 max-w-3xl text-lg">
-              We invite the Qatar Investment Authority to partner with ESTATE in shaping the future of real estate across the MENA region. We are prepared to move forward with immediate execution upon your commitment.
+              <DecryptedText 
+                text={invitationText}
+                animateOn="view"
+                sequential={true}
+                revealDirection='start'
+                speed={10}
+                maxIterations={0}
+                encryptedClassName="text-muted-foreground/50"
+              />
             </p>
         </div>
         <div className="mt-16 flex items-center space-x-8 text-foreground">
