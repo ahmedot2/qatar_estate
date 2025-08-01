@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Sector } from 'recharts';
+import TextType from '../text-type';
 
 const data = [
   { name: 'Egypt', value: 40, justification: 'High-octane recovery & inflation hedge.' },
@@ -44,6 +45,7 @@ const renderActiveShape = (props: any) => {
 
 export default function StrategySection() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const strategyText = "Strategic allocation across key MENA markets to optimize for growth, stability, and long-term value creation.";
 
   const onPieEnter = (_: any, index: number) => {
     setActiveIndex(index);
@@ -57,9 +59,15 @@ export default function StrategySection() {
     <section className="py-24 sm:py-32 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-left mb-16 max-w-4xl">
-           <p className="mt-4 max-w-2xl text-lg text-balance">
-              Strategic allocation across key MENA markets to optimize for growth, stability, and long-term value creation.
-            </p>
+           <div className="mt-4 max-w-2xl text-lg text-balance">
+            <TextType 
+                text={strategyText}
+                as="p"
+                typingSpeed={20}
+                startOnVisible={true}
+                loop={false}
+             />
+           </div>
         </div>
         <div className="w-full h-[500px] relative">
           <ResponsiveContainer width="100%" height="100%">
