@@ -2,7 +2,7 @@
 export default function FrameworkIntroSection() {
   return (
     <section className="relative h-[60vh] min-h-[500px] flex flex-col justify-center text-foreground overflow-hidden">
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 bg-black">
         <video 
             autoPlay 
             loop 
