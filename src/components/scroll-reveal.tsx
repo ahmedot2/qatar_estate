@@ -31,7 +31,7 @@ const ScrollReveal = ({
   containerClassName = "",
   textClassName = "",
   rotationEnd = "bottom bottom",
-  wordAnimationEnd = "bottom bottom"
+  wordAnimationEnd = "bottom center"
 }: ScrollRevealProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -81,11 +81,11 @@ const ScrollReveal = ({
       {
         ease: 'none',
         opacity: 1,
-        stagger: 0.05,
+        stagger: 0.1,
         scrollTrigger: {
           trigger: el,
           scroller,
-          start: 'top bottom-=20%',
+          start: 'top bottom-=15%',
           end: wordAnimationEnd,
           scrub: true,
         },
@@ -99,11 +99,11 @@ const ScrollReveal = ({
         {
           ease: 'none',
           filter: 'blur(0px)',
-          stagger: 0.05,
+          stagger: 0.1,
           scrollTrigger: {
             trigger: el,
             scroller,
-            start: 'top bottom-=20%',
+            start: 'top bottom-=15%',
             end: wordAnimationEnd,
             scrub: true,
           },
