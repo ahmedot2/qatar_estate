@@ -144,14 +144,21 @@ const TextType = ({
             },
             variableSpeed ? getRandomSpeed() : typingSpeed
           );
-        } else if (textArray.length > 1) {
-            if (onSentenceComplete && currentTextIndex === textArray.length - 1 && !loop) {
-                onSentenceComplete(textArray[currentTextIndex], currentTextIndex);
-            }
-            timeout = setTimeout(() => {
-                if(loop) {
-                    setIsDeleting(true);
+        } else if (currentTextIndex < textArray.length - 1) {
+             timeout = setTimeout(() => {
+                if (onSentenceComplete) {
+                    onSentenceComplete(textArray[currentTextIndex], currentTextIndex);
                 }
+                setCurrentTextIndex(prev => prev + 1);
+                setCurrentCharIndex(0);
+                setDisplayedText("");
+            }, pauseDuration);
+        } else if (loop) {
+            timeout = setTimeout(() => {
+                 if (onSentenceComplete) {
+                    onSentenceComplete(textArray[currentTextIndex], currentTextIndex);
+                }
+                setIsDeleting(true);
             }, pauseDuration);
         } else {
              if (onSentenceComplete) {
@@ -189,6 +196,21 @@ const TextType = ({
     hideCursorWhileTyping &&
     currentCharIndex < textArray[currentTextIndex]?.length &&
     !isDeleting;
+    
+  const renderedText = textArray.map((text, index) => {
+    if (index < currentTextIndex) {
+      return <span key={index}>{text}</span>;
+    }
+    if (index === currentTextIndex) {
+      return <span key={index}>{displayedText}</span>;
+    }
+    return null;
+  }).filter(Boolean);
+
+  const finalContent = textArray.length > 1 
+    ? textArray.slice(0, currentTextIndex).join(' ') + (currentTextIndex > 0 ? ' ' : '') + displayedText
+    : displayedText;
+
 
   return createElement(
     Component,
@@ -201,7 +223,7 @@ const TextType = ({
       className="text-type__content"
       style={{ color: getCurrentTextColor() }}
     >
-      {displayedText}
+      {finalContent}
     </span>,
     showCursor && (
       <span

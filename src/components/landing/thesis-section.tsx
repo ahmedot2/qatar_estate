@@ -61,7 +61,7 @@ export default function ThesisSection() {
       <div className="flex flex-col">
         {thesisPoints.map((point, index) => (
           <div key={index} className="grid grid-cols-1 md:grid-cols-2">
-            <div className={`relative aspect-square ${index % 2 === 1 ? 'md:order-last' : ''}`}>
+            <div className={`relative aspect-square ${index % 2 === 0 ? 'md:order-last' : ''}`}>
                <Image
                   src={point.image}
                   alt={point.title}
