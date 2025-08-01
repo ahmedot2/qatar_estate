@@ -1,0 +1,4 @@
+.scroll-reveal .word {
+  display: inline-block;
+  white-space: pre-wrap; /* Ensures spaces are preserved */
+}

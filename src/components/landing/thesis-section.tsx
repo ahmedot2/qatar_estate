@@ -1,5 +1,5 @@
 import Image from "next/image";
-import TextType from "../text-type";
+import ScrollReveal from "../scroll-reveal";
 
 const thesisPoints = [
   {
@@ -41,12 +41,12 @@ export default function ThesisSection() {
             The Thesis
           </h2>
           <div className="text-lg space-y-4 text-balance">
-            <p>
+             <ScrollReveal textClassName="text-lg text-balance">
               A unique confluence of ambitious economic diversification, demographic tailwinds, and pro-investment reforms is reshaping the MENA real estate landscape. Passive investment is no longer sufficient.
-            </p>
-            <p>
+            </ScrollReveal>
+             <ScrollReveal textClassName="text-lg text-balance">
               ESTATE is engineered to actively capture this once-in-a-generation value creation opportunity, built on a foundation of profound, synchronized growth.
-            </p>
+            </ScrollReveal>
           </div>
         </div>
       </div>
