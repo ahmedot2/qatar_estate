@@ -17,9 +17,14 @@ export default function Footer() {
           <div className="h-8 w-px bg-border/20"></div>
           <TheArkLogo className="h-5 w-auto" />
         </div>
-        <p className="mt-16 text-sm">
-          © {new Date().getFullYear()} ESTATE Fund. All Rights Reserved.
-        </p>
+        <div className="mt-16">
+          <p className="text-sm font-semibold tracking-wider" style={{ color: 'hsl(var(--quantum-gold))' }}>
+            HIS EXCELLENCY SHEIKH JABR BIN JASIM BIN THANI AL THANI
+          </p>
+          <p className="mt-4 text-sm">
+            © {new Date().getFullYear()} ESTATE Fund. All Rights Reserved.
+          </p>
+        </div>
       </div>
     </footer>
   );

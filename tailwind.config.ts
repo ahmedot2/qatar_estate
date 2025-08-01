@@ -60,6 +60,7 @@ export default {
           '4': 'hsl(var(--chart-4))',
           '5': 'hsl(var(--chart-5))',
         },
+        "quantum-gold": "hsl(var(--quantum-gold))",
       },
       borderRadius: {
         lg: 'var(--radius)',
