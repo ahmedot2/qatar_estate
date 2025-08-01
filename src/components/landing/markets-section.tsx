@@ -1,9 +1,7 @@
+
 "use client";
 
-import { useRef, useEffect } from 'react';
 import Image from 'next/image';
-import { cn } from '@/lib/utils';
-import { Card, CardContent } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
 
 const markets = [
@@ -65,68 +63,54 @@ const markets = [
 ];
 
 const MarketsSection = () => {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const stickyContainerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const scrollContainer = scrollContainerRef.current;
-    if (!scrollContainer) return;
-
-    const handleScroll = () => {
-      const { top, height } = scrollContainer.getBoundingClientRect();
-      const scrollableHeight = height - window.innerHeight;
-      const progress = Math.max(0, Math.min(1, -top / scrollableHeight));
-      
-      const targetElement = stickyContainerRef.current;
-      if (targetElement) {
-        const totalWidth = targetElement.scrollWidth;
-        const translateX = progress * (window.innerWidth - totalWidth);
-        targetElement.style.transform = `translateX(${translateX}px)`;
-      }
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-
+  // The animation is now handled entirely by CSS for better performance.
+  // The outer div's height determines the scroll duration.
+  // The inner `sticky` div contains the horizontal scrolling track.
   return (
-    <section ref={scrollContainerRef} className="relative bg-background" style={{ height: `${markets.length * 100}vh` }}>
+    <section 
+      className="relative bg-background" 
+      style={{ height: `calc(100vh + ${markets.length - 1} * 100vw)` }}
+    >
       <div className="sticky top-0 h-screen overflow-hidden">
-        <div ref={stickyContainerRef} className="absolute top-0 left-0 h-full flex items-center" style={{ width: `${markets.length * 100}vw` }}>
-            {markets.map((market, index) => (
-                <div key={index} className="relative w-screen h-screen flex items-center justify-center">
-                  <div className="flex w-full h-full items-stretch flex-row">
-                    <div className="relative w-1/2 h-full">
-                       <Image
-                          src={market.image}
-                          alt={market.title}
-                          layout="fill"
-                          objectFit="cover"
-                          data-ai-hint={market.aiHint}
-                      />
-                    </div>
-                    <div className="w-1/2 h-full flex items-center justify-center p-8 md:p-12 lg:p-16">
-                      <div className="max-w-md w-full">
-                        <h3 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">{market.name}: <span className="text-muted-foreground">{market.title}</span></h3>
-                        <Table className="mt-8">
-                            <TableBody>
-                                {market.data.map((d, i) => (
-                                    <TableRow key={i} className="border-border/10">
-                                        <TableCell className="font-semibold text-lg p-2 pl-0 text-foreground">{d.metric}</TableCell>
-                                        <TableCell className="text-right text-lg text-muted-foreground p-2">{d.value}</TableCell>
-                                    </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                      </div>
+        <div 
+          className="flex h-full"
+          style={{ 
+            width: `${markets.length * 100}vw`,
+            // This translates the container horizontally based on the parent's scroll position
+            transform: `translateX(calc(-1 * (100% - 100vw) * (clamp(0, (100vh - 100%) / (100vh - 100%), 1))))`
+          }}
+        >
+          {markets.map((market, index) => (
+              <div key={index} className="relative w-screen h-screen flex-shrink-0">
+                <div className="flex w-full h-full items-stretch flex-row">
+                  <div className="relative w-1/2 h-full">
+                     <Image
+                        src={market.image}
+                        alt={market.title}
+                        layout="fill"
+                        objectFit="cover"
+                        data-ai-hint={market.aiHint}
+                    />
+                     <div className="absolute inset-0 bg-black/10"></div>
+                  </div>
+                  <div className="w-1/2 h-full flex items-center justify-center p-8 md:p-12 lg:p-16">
+                    <div className="max-w-md w-full">
+                      <h3 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">{market.name}: <span className="text-muted-foreground">{market.title}</span></h3>
+                      <Table className="mt-8">
+                          <TableBody>
+                              {market.data.map((d, i) => (
+                                  <TableRow key={i} className="border-border/10">
+                                      <TableCell className="font-semibold text-lg p-2 pl-0 text-foreground">{d.metric}</TableCell>
+                                      <TableCell className="text-right text-lg text-muted-foreground p-2">{d.value}</TableCell>
+                                  </TableRow>
+                              ))}
+                          </TableBody>
+                      </Table>
                     </div>
                   </div>
                 </div>
-            ))}
+              </div>
+          ))}
         </div>
       </div>
     </section>
