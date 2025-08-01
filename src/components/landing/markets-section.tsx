@@ -3,6 +3,12 @@
 
 import Image from 'next/image';
 import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
+import { useRef, useEffect } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
 
 const markets = [
   {
@@ -63,55 +69,62 @@ const markets = [
 ];
 
 const MarketsSection = () => {
-  // The animation is now handled entirely by CSS for better performance.
-  // The outer div's height determines the scroll duration.
-  // The inner `sticky` div contains the horizontal scrolling track.
+  const component = useRef<HTMLDivElement>(null);
+  const slider = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let ctx = gsap.context(() => {
+      let panels = gsap.utils.toArray(".panel");
+      gsap.to(panels, {
+        xPercent: -100 * (panels.length - 1),
+        ease: "none",
+        scrollTrigger: {
+          trigger: slider.current,
+          pin: true,
+          scrub: 1,
+          snap: 1 / (panels.length - 1),
+          end: () => "+=" + slider.current!.offsetWidth
+        }
+      });
+    }, component);
+    return () => ctx.revert();
+  });
+
+
   return (
-    <section 
-      className="relative bg-background" 
-      style={{ height: `calc(100vh + ${markets.length - 1} * 100vw)` }}
-    >
-      <div className="sticky top-0 h-screen overflow-hidden">
-        <div 
-          className="flex h-full"
-          style={{ 
-            width: `${markets.length * 100}vw`,
-            // This translates the container horizontally based on the parent's scroll position
-            transform: `translateX(calc(-1 * (100% - 100vw) * (clamp(0, (100vh - 100%) / (100vh - 100%), 1))))`
-          }}
-        >
-          {markets.map((market, index) => (
-              <div key={index} className="relative w-screen h-screen flex-shrink-0">
-                <div className="flex w-full h-full items-stretch flex-row">
-                  <div className="relative w-1/2 h-full">
-                     <Image
-                        src={market.image}
-                        alt={market.title}
-                        layout="fill"
-                        objectFit="cover"
-                        data-ai-hint={market.aiHint}
-                    />
-                     <div className="absolute inset-0 bg-black/10"></div>
-                  </div>
-                  <div className="w-1/2 h-full flex items-center justify-center p-8 md:p-12 lg:p-16">
-                    <div className="max-w-md w-full">
-                      <h3 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">{market.name}: <span className="text-muted-foreground">{market.title}</span></h3>
-                      <Table className="mt-8">
-                          <TableBody>
-                              {market.data.map((d, i) => (
-                                  <TableRow key={i} className="border-border/10">
-                                      <TableCell className="font-semibold text-lg p-2 pl-0 text-foreground">{d.metric}</TableCell>
-                                      <TableCell className="text-right text-lg text-muted-foreground p-2">{d.value}</TableCell>
-                                  </TableRow>
-                              ))}
-                          </TableBody>
-                      </Table>
-                    </div>
-                  </div>
+    <section className="relative bg-background overflow-hidden" ref={component}>
+      <div ref={slider} className="h-screen flex" style={{ width: `${markets.length * 100}vw` }}>
+        {markets.map((market, index) => (
+          <div key={index} className="panel relative w-screen h-screen flex-shrink-0">
+            <div className="flex w-full h-full items-stretch flex-row">
+              <div className="relative w-1/2 h-full">
+                 <Image
+                    src={market.image}
+                    alt={market.title}
+                    layout="fill"
+                    objectFit="cover"
+                    data-ai-hint={market.aiHint}
+                />
+                 <div className="absolute inset-0 bg-black/10"></div>
+              </div>
+              <div className="w-1/2 h-full flex items-center justify-center p-8 md:p-12 lg:p-16">
+                <div className="max-w-md w-full">
+                  <h3 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">{market.name}: <span className="text-muted-foreground">{market.title}</span></h3>
+                  <Table className="mt-8">
+                      <TableBody>
+                          {market.data.map((d, i) => (
+                              <TableRow key={i} className="border-border/10">
+                                  <TableCell className="font-semibold text-lg p-2 pl-0 text-foreground">{d.metric}</TableCell>
+                                  <TableCell className="text-right text-lg text-muted-foreground p-2">{d.value}</TableCell>
+                              </TableRow>
+                          ))}
+                      </TableBody>
+                  </Table>
                 </div>
               </div>
-          ))}
-        </div>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
