@@ -98,32 +98,32 @@ const MarketsSection = () => {
       <div className="sticky top-0 h-screen overflow-hidden">
         <div ref={stickyContainerRef} className="absolute top-0 left-0 h-full flex items-center" style={{ width: `${markets.length * 100}vw` }}>
             {markets.map((market, index) => (
-                <div key={index} className="relative w-screen h-screen flex items-center justify-center p-4">
-                  <Image
-                      src={market.image}
-                      alt={market.title}
-                      layout="fill"
-                      objectFit="cover"
-                      className="opacity-20"
-                      data-ai-hint={market.aiHint}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
-                  <div className="relative z-10 container mx-auto px-4 w-full">
-                      <Card className="bg-transparent backdrop-blur-sm border-0 md:border-l-2 border-border/20 rounded-none md:max-w-md lg:max-w-lg">
-                          <CardContent className="p-0 md:pl-12">
-                              <h3 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">{market.name}: <span className="text-muted-foreground">{market.title}</span></h3>
-                              <Table className="mt-8">
-                                  <TableBody>
-                                      {market.data.map((d, i) => (
-                                          <TableRow key={i} className="border-border/10">
-                                              <TableCell className="font-semibold text-lg p-2 pl-0 text-foreground">{d.metric}</TableCell>
-                                              <TableCell className="text-right text-lg text-muted-foreground p-2">{d.value}</TableCell>
-                                          </TableRow>
-                                      ))}
-                                  </TableBody>
-                              </Table>
-                          </CardContent>
-                      </Card>
+                <div key={index} className="relative w-screen h-screen flex items-center justify-center">
+                  <div className={cn("flex w-full h-full items-stretch", index % 2 === 1 ? 'flex-row-reverse' : 'flex-row')}>
+                    <div className="relative w-1/2 h-full">
+                       <Image
+                          src={market.image}
+                          alt={market.title}
+                          layout="fill"
+                          objectFit="cover"
+                          data-ai-hint={market.aiHint}
+                      />
+                    </div>
+                    <div className="w-1/2 h-full flex items-center justify-center p-8 md:p-12 lg:p-16">
+                      <div className="max-w-md w-full">
+                        <h3 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">{market.name}: <span className="text-muted-foreground">{market.title}</span></h3>
+                        <Table className="mt-8">
+                            <TableBody>
+                                {market.data.map((d, i) => (
+                                    <TableRow key={i} className="border-border/10">
+                                        <TableCell className="font-semibold text-lg p-2 pl-0 text-foreground">{d.metric}</TableCell>
+                                        <TableCell className="text-right text-lg text-muted-foreground p-2">{d.value}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                      </div>
+                    </div>
                   </div>
                 </div>
             ))}
