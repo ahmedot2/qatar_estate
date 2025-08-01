@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import AnimatedCounter from '../animated-counter';
+import GradientText from '../gradient-text';
 
 export default function HeroSection() {
   return (
@@ -22,9 +23,9 @@ export default function HeroSection() {
       <div className="relative z-10 container mx-auto px-4 w-full">
         <div className="max-w-7xl mx-auto">
           <div className="animate-fade-in-slow text-left">
-            <h1 className="text-8xl md:text-[180px] font-bold tracking-tighter leading-none -ml-1 md:-ml-2">
+            <GradientText as="h1" className="text-8xl md:text-[180px] font-bold tracking-tighter leading-none -ml-1 md:-ml-2">
               ESTATE
-            </h1>
+            </GradientText>
             <p className="mt-4 text-xl md:text-2xl max-w-2xl text-balance">
               Unlocking Value in MENA&apos;s Growth Corridors
             </p>

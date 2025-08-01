@@ -1,0 +1,16 @@
+.animated-gradient-text {
+  background-image: var(--gradient-colors);
+  background-size: 200% auto;
+  color: #fff;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shine var(--animation-speed) linear infinite;
+  display: inline-block;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
