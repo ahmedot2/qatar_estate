@@ -26,11 +26,16 @@ const AnimatedCounter = ({ targetValue, duration = 1000, className, startVisible
       { threshold: 0.1 }
     );
 
-    if (ref.current && !startVisible) {
-      observer.observe(ref.current);
+    const currentRef = ref.current;
+    if (currentRef && !startVisible) {
+      observer.observe(currentRef);
     }
 
-    return () => observer.disconnect();
+    return () => {
+      if (currentRef) {
+        observer.unobserve(currentRef);
+      }
+    };
   }, [ref, startVisible]);
 
   useEffect(() => {

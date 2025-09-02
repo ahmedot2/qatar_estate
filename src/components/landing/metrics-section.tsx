@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import AnimatedCounter from '../animated-counter';
+import { cn } from '@/lib/utils';
 
 const metrics = [
   { value: 1, label: "Fund Size (AUM)", symbol: "$", postSymbol: " Billion", decimals: 0, image: "/images/metric-fund-size.png?v=1", aiHint: "abstract architecture" },
@@ -23,7 +24,7 @@ export default function MetricsSection() {
               data-ai-hint={metric.aiHint}
             />
              <div className="absolute inset-0 bg-black/30"></div>
-            <div className="relative z-10">
+            <div className="relative z-10 animate-fade-in-slow opacity-0">
               <h3 className="text-5xl md:text-7xl font-bold tracking-tighter">
                 {metric.symbol}
                 <AnimatedCounter 
