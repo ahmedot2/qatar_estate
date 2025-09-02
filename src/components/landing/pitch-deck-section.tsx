@@ -11,7 +11,6 @@ export default function PitchDeckSection() {
               controls
               preload="metadata"
               className="w-full h-full object-cover"
-              poster="https://placehold.co/1920x1080.png"
               data-ai-hint="business presentation"
           >
             <source src="/videos/pitch-deck.mp4#t=0.1" type="video/mp4" />

@@ -1,8 +1,8 @@
 
 export default function StrategyIntroSection() {
   return (
-    <section className="relative h-[60vh] min-h-[500px] flex flex-col justify-center text-foreground overflow-hidden">
-      <div className="absolute inset-0 z-0 bg-black">
+    <section className="relative h-[60vh] min-h-[500px] flex flex-col justify-center text-foreground overflow-hidden bg-black">
+      <div className="absolute inset-0 z-0">
         <video 
             autoPlay 
             loop 
@@ -10,7 +10,6 @@ export default function StrategyIntroSection() {
             playsInline
             preload="auto"
             className="w-full h-full object-cover"
-            poster="https://placehold.co/1920x1080.png"
             data-ai-hint="data visualization animation"
         >
           <source src="/videos/strategy-background.mp4" type="video/mp4" />

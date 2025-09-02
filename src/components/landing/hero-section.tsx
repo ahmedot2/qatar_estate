@@ -4,8 +4,8 @@ import GradientText from '../gradient-text';
 
 export default function HeroSection() {
   return (
-    <section className="relative h-screen min-h-[900px] flex flex-col justify-end text-foreground overflow-hidden pb-32">
-      <div className="absolute inset-0 z-0 bg-black">
+    <section className="relative h-screen min-h-[900px] flex flex-col justify-end text-foreground overflow-hidden pb-32 bg-black">
+      <div className="absolute inset-0 z-0">
         <video 
             autoPlay 
             loop 
@@ -13,7 +13,6 @@ export default function HeroSection() {
             playsInline
             preload="auto"
             className="w-full h-full object-cover"
-            poster="https://placehold.co/1920x1080.png"
             data-ai-hint="light on concrete"
             style={{ transform: 'translateZ(0)' }}
         >
