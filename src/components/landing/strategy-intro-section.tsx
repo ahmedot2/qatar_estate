@@ -8,6 +8,7 @@ export default function StrategyIntroSection() {
             loop 
             muted 
             playsInline
+            preload="auto"
             className="w-full h-full object-cover"
             poster="https://placehold.co/1920x1080.png"
             data-ai-hint="data visualization animation"
