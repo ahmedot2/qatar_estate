@@ -2,7 +2,6 @@
 
 import { Table, TableBody, TableCell, TableRow, TableHead, TableHeader } from "@/components/ui/table";
 import TextType from "../text-type";
-import './partnership-section.css';
 
 const partnershipData = {
   qiaMandate: [
@@ -27,7 +26,8 @@ export default function PartnershipSection() {
   return (
     <section className="relative py-24 sm:py-32 bg-background text-foreground">
       <div 
-        className="partnership-background absolute inset-0 z-0 bg-cover bg-center opacity-10"
+        className="absolute inset-0 z-0 bg-cover bg-center opacity-10"
+        style={{ backgroundImage: "url('/images/partnership-background.png')" }}
         data-ai-hint="architects meeting"
       >
       </div>
