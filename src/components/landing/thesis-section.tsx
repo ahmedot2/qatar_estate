@@ -1,9 +1,13 @@
 
+"use client";
+
 import Image from "next/image";
 import ScrollReveal from "../scroll-reveal";
+import { useEffect } from "react";
 
 const thesisPoints = [
   {
+    id: "demographic-dividend",
     title: "Demographic Dividend",
     description: "Young, urbanizing populations creating immense, fundamental demand.",
     dataPoint: "Data Point: Egypt Population: 112.7M // Saudi Arabia: >70% Under 40",
@@ -11,6 +15,7 @@ const thesisPoints = [
     aiHint: "city crowd"
   },
   {
+    id: "economic-diversification",
     title: "Economic Diversification",
     description: "Aggressive, state-led investment fueling robust non-oil GDP growth.",
     dataPoint: "Data Point: UAE Non-Oil GDP: Surged 5.9% in 2023",
@@ -18,6 +23,7 @@ const thesisPoints = [
     aiHint: "modern industry"
   },
   {
+    id: "global-capital-magnet",
     title: "Global Capital Magnet",
     description: "The GCC's 'safe haven' status is attracting unprecedented foreign capital and talent.",
     dataPoint: "Projected Nonresident Inflows: $202B by 2025",
@@ -25,6 +31,7 @@ const thesisPoints = [
     aiHint: "global finance"
   },
   {
+    id: "geopolitical-resilience",
     title: "Geopolitical Resilience",
     description: "Strong financial buffers and a strategic pivot towards regional trade provide insulation from external shocks, creating unique domestic investment avenues.",
     dataPoint: "",
@@ -34,6 +41,14 @@ const thesisPoints = [
 ];
 
 export default function ThesisSection() {
+
+  useEffect(() => {
+    const imageElement = document.getElementById('geopolitical-resilience-image') as HTMLImageElement;
+    if (imageElement) {
+      imageElement.src = `/images/thesis-geopolitical-resilience.png?v=${new Date().getTime()}`;
+    }
+  }, []);
+
   return (
     <section className="py-24 sm:py-32 bg-background">
       <div className="container mx-auto px-4">
@@ -56,13 +71,22 @@ export default function ThesisSection() {
         {thesisPoints.map((point, index) => (
           <div key={index} className="grid grid-cols-1 md:grid-cols-2">
             <div className={`relative aspect-square ${index % 2 === 0 ? 'md:order-last' : ''}`}>
-               <Image
-                  src={point.image}
-                  alt={point.title}
-                  fill
-                  objectFit="cover"
-                  data-ai-hint={point.aiHint}
-                />
+               {point.id === 'geopolitical-resilience' ? (
+                  <img
+                    id="geopolitical-resilience-image"
+                    alt={point.title}
+                    className="w-full h-full object-cover"
+                    data-ai-hint={point.aiHint}
+                  />
+               ) : (
+                 <Image
+                    src={point.image}
+                    alt={point.title}
+                    fill
+                    objectFit="cover"
+                    data-ai-hint={point.aiHint}
+                  />
+               )}
             </div>
             <div className="flex flex-col justify-center p-8 md:p-12 lg:p-16">
                 <div className="max-w-md">
