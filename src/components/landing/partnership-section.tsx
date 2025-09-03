@@ -28,7 +28,7 @@ export default function PartnershipSection() {
     <section className="relative py-24 sm:py-32 bg-background text-foreground">
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center opacity-10"
-        style={{ backgroundImage: `url('/images/partnership-background-v3.png')` }}
+        style={{ backgroundImage: `url('/images/partnership-background.png')` }}
         data-ai-hint="architects meeting"
       >
       </div>
