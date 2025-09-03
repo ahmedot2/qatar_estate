@@ -2,6 +2,7 @@
 
 import { Table, TableBody, TableCell, TableRow, TableHead, TableHeader } from "@/components/ui/table";
 import TextType from "../text-type";
+import { useState, useEffect } from "react";
 
 const partnershipData = {
   qiaMandate: [
@@ -22,12 +23,22 @@ const partnershipData = {
 
 export default function PartnershipSection() {
   const partnershipText = "A partnership designed for synergistic growth, aligning the Qatar Investment Authority's global mandate with ESTATE Fund's regional expertise and strategic focus.";
+  const [bgImageUrl, setBgImageUrl] = useState('');
+
+  useEffect(() => {
+    // This runs only on the client, after the component has mounted.
+    // Appending a timestamp busts the cache definitively.
+    setBgImageUrl(`/images/partnership-background.png?t=${new Date().getTime()}`);
+  }, []);
   
   return (
     <section className="relative py-24 sm:py-32 bg-background text-foreground">
       <div 
-        className="absolute inset-0 z-0 bg-cover bg-center opacity-10"
-        style={{ backgroundImage: "url('/images/partnership-background.png')" }}
+        className="absolute inset-0 z-0 bg-cover bg-center opacity-10 transition-opacity duration-500"
+        style={{ 
+          backgroundImage: bgImageUrl ? `url('${bgImageUrl}')` : 'none',
+          opacity: bgImageUrl ? 0.1 : 0
+        }}
         data-ai-hint="architects meeting"
       >
       </div>
