@@ -23,6 +23,7 @@ const partnershipData = {
 export default function PartnershipSection() {
   const partnershipText = "A partnership designed for synergistic growth, aligning the Qatar Investment Authority's global mandate with ESTATE Fund's regional expertise and strategic focus.";
   
+  // By using a div with a background image, we bypass the Next.js Image component and its caching.
   return (
     <section className="relative py-24 sm:py-32 bg-background text-foreground">
       <div 
