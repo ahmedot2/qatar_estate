@@ -11,8 +11,8 @@ const thesisPoints = [
     title: "Demographic Dividend",
     description: "Young, urbanizing populations creating immense, fundamental demand.",
     dataPoint: "Data Point: Egypt Population: 112.7M // Saudi Arabia: >70% Under 40",
-    image: "/images/thesis-demographic-dividend.png",
-    aiHint: "city crowd"
+    image: "/images/thesis-demographic-dividend-new.png",
+    aiHint: "urban population"
   },
   {
     id: "economic-diversification",
