@@ -29,7 +29,7 @@ export default function PartnershipSection() {
     <section className="relative py-24 sm:py-32 bg-background text-foreground">
       <div className="absolute inset-0 z-0">
         <Image
-          src="https://placehold.co/1920x1080.png"
+          src={`/images/partnership-background.png?v=${new Date().getTime()}`}
           alt="Partners discussing architectural models"
           layout="fill"
           objectFit="cover"
