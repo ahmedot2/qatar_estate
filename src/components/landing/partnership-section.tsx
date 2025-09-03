@@ -23,14 +23,20 @@ const partnershipData = {
 
 export default function PartnershipSection() {
   const partnershipText = "A partnership designed for synergistic growth, aligning the Qatar Investment Authority's global mandate with ESTATE Fund's regional expertise and strategic focus.";
+  const [bgStyle, setBgStyle] = useState({});
+
+  useEffect(() => {
+    // This runs only on the client, after hydration
+    setBgStyle({
+      backgroundImage: `url('/images/partnership-background.png?v=${new Date().getTime()}')`,
+    });
+  }, []);
   
   return (
     <section className="relative py-24 sm:py-32 bg-background text-foreground">
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center opacity-10"
-        style={{ 
-          backgroundImage: `url('/images/partnership-background.png')`,
-        }}
+        style={bgStyle}
         data-ai-hint="architects meeting"
       >
       </div>
