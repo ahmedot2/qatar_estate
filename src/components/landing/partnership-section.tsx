@@ -28,7 +28,7 @@ export default function PartnershipSection() {
     <section className="relative py-24 sm:py-32 bg-background text-foreground">
       <div className="absolute inset-0 z-0">
         <Image
-          src={`/images/partnership-background-v3.png`}
+          src={`/images/partnership-background-v4.png`}
           alt="Partners discussing architectural models"
           fill
           objectFit="cover"
