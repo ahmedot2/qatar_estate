@@ -4,10 +4,10 @@ import AnimatedCounter from '../animated-counter';
 import { cn } from '@/lib/utils';
 
 const metrics = [
-  { value: 1, label: "Fund Size (AUM)", symbol: "$", postSymbol: " Billion", decimals: 0, image: "/images/metric-fund-size.png?v=3", aiHint: "abstract architecture" },
-  { value: 18, label: "Target IRR (Net)", symbol: "", postSymbol: "% - 22%", decimals: 0, image: "/images/metric-irr.png?v=3", aiHint: "architectural detail" },
-  { value: 2.0, label: "Target Equity Multiple", symbol: "", postSymbol: "x - 2.5x", decimals: 1, image: "/images/metric-multiple.png?v=3", aiHint: "modern building" },
-  { value: 7, label: "Investment Horizon", symbol: "", postSymbol: " - 10 Years", decimals: 0, image: "/images/metric-horizon.png?v=3", aiHint: "building facade" },
+  { value: 1, label: "Fund Size (AUM)", symbol: "$", postSymbol: " Billion", decimals: 0, image: "/images/metric-fund-size.png", aiHint: "abstract architecture" },
+  { value: 18, label: "Target IRR (Net)", symbol: "", postSymbol: "% - 22%", decimals: 0, image: "/images/metric-irr.png", aiHint: "architectural detail" },
+  { value: 2.0, label: "Target Equity Multiple", symbol: "", postSymbol: "x - 2.5x", decimals: 1, image: "/images/metric-multiple.png", aiHint: "modern building" },
+  { value: 7, label: "Investment Horizon", symbol: "", postSymbol: " - 10 Years", decimals: 0, image: "/images/metric-horizon.png", aiHint: "building facade" },
 ];
 
 export default function MetricsSection() {

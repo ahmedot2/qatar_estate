@@ -14,7 +14,7 @@ const markets = [
   {
     name: 'Egypt',
     title: 'The Resurgent Giant',
-    image: '/images/market-egypt.png?v=3',
+    image: '/images/market-egypt.png',
     aiHint: 'modern architecture Egypt',
     data: [
       { metric: 'FDI Inflow', value: '$46.1 Billion (Past Year)' },
@@ -25,7 +25,7 @@ const markets = [
   {
     name: 'UAE',
     title: 'The Global Gateway',
-    image: '/images/market-uae.png?v=3',
+    image: '/images/market-uae.png',
     aiHint: 'Dubai skyline night',
     data: [
       { metric: 'FDI Inflow (2023)', value: '$30.7 Billion' },
@@ -36,7 +36,7 @@ const markets = [
   {
     name: 'KSA',
     title: 'Visionary Transformation',
-    image: '/images/market-ksa.png?v=3',
+    image: '/images/market-ksa.png',
     aiHint: 'futuristic architecture Riyadh',
     data: [
       { metric: 'Riyadh Sales Growth', value: '+10% YoY (H1 2024)' },
@@ -47,7 +47,7 @@ const markets = [
    {
     name: 'Qatar',
     title: 'Post-World Cup Momentum',
-    image: '/images/market-qatar.png?v=3',
+    image: '/images/market-qatar.png',
     aiHint: 'Doha modern architecture',
     data: [
       { metric: 'Future GDP Growth', value: 'Forecast +14.2% (2027)' },
@@ -58,7 +58,7 @@ const markets = [
    {
     name: 'Oman',
     title: 'Emerging Potential',
-    image: '/images/market-oman.png?v=3',
+    image: '/images/market-oman.png',
     aiHint: 'Oman landscape modern',
     data: [
       { metric: 'Economic Driver', value: 'Vision 2040' },
