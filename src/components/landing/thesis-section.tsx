@@ -11,8 +11,8 @@ const thesisPoints = [
     title: "Demographic Dividend",
     description: "Young, urbanizing populations creating immense, fundamental demand.",
     dataPoint: "Data Point: Egypt Population: 112.7M // Saudi Arabia: >70% Under 40",
-    image: "/images/thesis-demographic-dividend.png",
-    aiHint: "urban population"
+    image: "/images/thesis-demographic-dividend-v2.png",
+    aiHint: "vibrant urban population"
   },
   {
     id: "economic-diversification",
@@ -43,10 +43,13 @@ const thesisPoints = [
 export default function ThesisSection() {
 
   useEffect(() => {
-    const imageElement = document.getElementById('geopolitical-resilience-image') as HTMLImageElement;
-    if (imageElement) {
-      imageElement.src = `/images/thesis-geopolitical-resilience.png?v=${new Date().getTime()}`;
-    }
+    ['geopolitical-resilience', 'global-capital-magnet'].forEach(id => {
+      const imageElement = document.getElementById(`${id}-image`) as HTMLImageElement;
+      const point = thesisPoints.find(p => p.id === id);
+      if (imageElement && point) {
+        imageElement.src = `${point.image}?v=${new Date().getTime()}`;
+      }
+    });
   }, []);
 
   return (
@@ -71,9 +74,9 @@ export default function ThesisSection() {
         {thesisPoints.map((point, index) => (
           <div key={index} className="grid grid-cols-1 md:grid-cols-2">
             <div className={`relative aspect-square ${index % 2 === 0 ? 'md:order-last' : ''}`}>
-               {point.id === 'geopolitical-resilience' ? (
+               {point.id === 'geopolitical-resilience' || point.id === 'global-capital-magnet' ? (
                   <img
-                    id="geopolitical-resilience-image"
+                    id={`${point.id}-image`}
                     alt={point.title}
                     className="w-full h-full object-cover"
                     data-ai-hint={point.aiHint}
