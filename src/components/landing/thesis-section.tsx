@@ -11,7 +11,7 @@ const thesisPoints = [
     title: "Demographic Dividend",
     description: "Young, urbanizing populations creating immense, fundamental demand.",
     dataPoint: "Data Point: Egypt Population: 112.7M // Saudi Arabia: >70% Under 40",
-    image: "/images/thesis-demographic-dividend-v2.png",
+    image: "/images/thesis-demographic-dividend.png",
     aiHint: "vibrant urban population"
   },
   {
@@ -43,7 +43,7 @@ const thesisPoints = [
 export default function ThesisSection() {
 
   useEffect(() => {
-    ['geopolitical-resilience', 'global-capital-magnet'].forEach(id => {
+    ['geopolitical-resilience', 'global-capital-magnet', 'demographic-dividend'].forEach(id => {
       const imageElement = document.getElementById(`${id}-image`) as HTMLImageElement;
       const point = thesisPoints.find(p => p.id === id);
       if (imageElement && point) {
@@ -74,7 +74,7 @@ export default function ThesisSection() {
         {thesisPoints.map((point, index) => (
           <div key={index} className="grid grid-cols-1 md:grid-cols-2">
             <div className={`relative aspect-square ${index % 2 === 0 ? 'md:order-last' : ''}`}>
-               {point.id === 'geopolitical-resilience' || point.id === 'global-capital-magnet' ? (
+               {point.id === 'geopolitical-resilience' || point.id === 'global-capital-magnet' || point.id === 'demographic-dividend' ? (
                   <img
                     id={`${point.id}-image`}
                     alt={point.title}
