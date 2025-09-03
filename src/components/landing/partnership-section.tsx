@@ -2,6 +2,7 @@
 
 import { Table, TableBody, TableCell, TableRow, TableHead, TableHeader } from "@/components/ui/table";
 import TextType from "../text-type";
+import './partnership-section.css';
 
 const partnershipData = {
   qiaMandate: [
@@ -23,12 +24,10 @@ const partnershipData = {
 export default function PartnershipSection() {
   const partnershipText = "A partnership designed for synergistic growth, aligning the Qatar Investment Authority's global mandate with ESTATE Fund's regional expertise and strategic focus.";
   
-  // By using a div with a background image, we bypass the Next.js Image component and its caching.
   return (
     <section className="relative py-24 sm:py-32 bg-background text-foreground">
       <div 
-        className="absolute inset-0 z-0 bg-cover bg-center opacity-10"
-        style={{ backgroundImage: `url('/images/partnership-background.png')` }}
+        className="partnership-background absolute inset-0 z-0 bg-cover bg-center opacity-10"
         data-ai-hint="architects meeting"
       >
       </div>
