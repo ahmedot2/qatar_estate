@@ -7,28 +7,28 @@ const thesisPoints = [
     title: "Demographic Dividend",
     description: "Young, urbanizing populations creating immense, fundamental demand.",
     dataPoint: "Data Point: Egypt Population: 112.7M // Saudi Arabia: >70% Under 40",
-    image: "/images/thesis-demographic-dividend-v3.png",
+    image: "/images/thesis-demographic-dividend.png",
     aiHint: "city crowd"
   },
   {
     title: "Economic Diversification",
     description: "Aggressive, state-led investment fueling robust non-oil GDP growth.",
     dataPoint: "Data Point: UAE Non-Oil GDP: Surged 5.9% in 2023",
-    image: "/images/thesis-economic-diversification-v3.png",
+    image: "/images/thesis-economic-diversification.png",
     aiHint: "modern industry"
   },
   {
     title: "Global Capital Magnet",
     description: "The GCC's 'safe haven' status is attracting unprecedented foreign capital and talent.",
     dataPoint: "Projected Nonresident Inflows: $202B by 2025",
-    image: "/images/thesis-global-capital-v3.png",
+    image: "/images/thesis-global-capital.png",
     aiHint: "global finance"
   },
   {
     title: "Geopolitical Resilience",
     description: "Strong financial buffers and a strategic pivot towards regional trade provide insulation from external shocks, creating unique domestic investment avenues.",
     dataPoint: "",
-    image: "/images/thesis-geopolitical-resilience-v3.png",
+    image: "/images/thesis-geopolitical-resilience.png",
     aiHint: "resilient architecture"
   }
 ];
