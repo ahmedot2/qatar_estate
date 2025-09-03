@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { Table, TableBody, TableCell, TableRow, TableHead, TableHeader } from "@/components/ui/table";
 import TextType from "../text-type";
 
@@ -26,17 +25,13 @@ export default function PartnershipSection() {
   
   return (
     <section className="relative py-24 sm:py-32 bg-background text-foreground">
-      <div className="absolute inset-0 z-0">
-        <Image
-          src={`/images/partnership-background-v3.png`}
-          alt="Partners discussing architectural models"
-          fill
-          objectFit="cover"
-          className="opacity-10"
-          data-ai-hint="architects meeting"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/80"></div>
+      <div 
+        className="absolute inset-0 z-0 bg-cover bg-center opacity-10"
+        style={{ backgroundImage: `url('/images/partnership-background-v3.png')` }}
+        data-ai-hint="architects meeting"
+      >
       </div>
+      <div className="absolute inset-0 z-0 bg-gradient-to-t from-background via-background/50 to-background/80"></div>
 
       <div className="relative z-10 container mx-auto px-4 text-left">
         <div className="max-w-4xl">
